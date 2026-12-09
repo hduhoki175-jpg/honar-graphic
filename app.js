@@ -7,7 +7,7 @@
    brand: the company name shown in the question
    ========================================================= */
 const BEST_WORK = [
-  { video: '', link: 'https://www.instagram.com/reel/DfXpXnRua_1/', brand: '', title: { ku: 'کارێ ١', en: 'Work 1', ar: 'العمل ١' } },
+  { video: 'videos/web/jwan.mp4', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', title: { ku: 'کارێ ١', en: 'Work 1', ar: 'العمل ١' } },
   { video: '', link: '', brand: '', title: { ku: 'کارێ ٢', en: 'Work 2', ar: 'العمل ٢' } },
   { video: '', link: '', brand: '', title: { ku: 'کارێ ٣', en: 'Work 3', ar: 'العمل ٣' } },
   { video: '', link: '', brand: '', title: { ku: 'کارێ ٤', en: 'Work 4', ar: 'العمل ٤' } },
@@ -15,7 +15,7 @@ const BEST_WORK = [
 ];
 const IG_REELS = 'https://www.instagram.com/honar.designer/reels/';
 const BRAND_REELS = [
-  { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
+  { video: 'videos/web/jwan.mp4', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
   { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
   { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
   { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
