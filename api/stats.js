@@ -6,6 +6,12 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const pass = process.env.DASH_PASSWORD;
   if (!pass || !same(req.headers['x-dash-key'] || '', pass)) return res.status(401).json({ error: 'wrong password' });
+  const del = (req.query && req.query.del) || '';
+  if (del) {
+    if (!/^[a-z0-9]{8,40}$/.test(del)) return res.status(400).end();
+    try { await pipe([['DEL', 's:' + del], ['ZREM', 'sessions', del]]); return res.status(200).json({ deleted: del }); }
+    catch (e) { return res.status(503).json({ error: e.message }); }
+  }
   try {
     const ids = (await pipe([['ZREVRANGE', 'sessions', 0, 2999]]))[0] || [];
     const out = [];
