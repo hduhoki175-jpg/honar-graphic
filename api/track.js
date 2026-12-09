@@ -43,7 +43,8 @@ module.exports = async (req, res) => {
     cmds.push(['HSET', key, 'vid', d.vid, 'new', d.isNew ? '1' : '0', 't0', now, 'last', now, 'dur', 0, 'sl', '1',
       'src', source(d.ref, d.utm, ua), 'ref', clean(d.ref), 'utm', clean(d.utm, 60),
       'cc', clean(h['x-vercel-ip-country'], 4), 'city', clean(dec(h['x-vercel-ip-city']), 60), 'reg', clean(h['x-vercel-ip-country-region'], 10),
-      'dev', dv.type, 'os', dv.os, 'br', dv.br, 'scr', clean(d.w, 6) + 'x' + clean(d.h, 6), 'tl', clean(d.tl, 20), 'host', clean(d.host, 60)]);
+      'dev', dv.type, 'os', dv.os, 'br', dv.br, 'scr', clean(d.w, 6) + 'x' + clean(d.h, 6), 'tl', clean(d.tl, 20), 'host', clean(d.host, 60),
+      'model', clean(d.model || ((ua.match(/Android [\d.]+; ([^;)]+)\)/) || [])[1] || '').replace(/^K$/, ''), 40)]);
     cmds.push(['EXPIRE', key, TTL]);
     cmds.push(['ZADD', 'sessions', now, d.sid]);
     cmds.push(['ZADD', 'active', now, d.sid]);

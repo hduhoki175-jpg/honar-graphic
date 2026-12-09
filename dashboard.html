@@ -94,7 +94,9 @@ tr.on td:first-child::before{content:'';display:inline-block;width:7px;height:7p
   <div class="grid two">
     <div class="card"><h2>ژ کیڤە هاتینە <small>سەرچاوە</small></h2><div id="src"></div></div>
     <div class="card"><h2>وەلات</h2><div id="cc"></div></div>
-    <div class="card"><h2>باژێر</h2><div id="city"></div></div>
+    <div class="card"><h2>دەڤەر <small>کوردستان / عێراق</small></h2><div id="area"></div></div>
+    <div class="card"><h2>جۆرێ مۆبایلێ</h2><div id="phone"></div><div class="note" style="margin-top:8px">ئایفۆن ناڤێ مۆدێلێ خۆ نادەت، لەوما ژ قەبارێ شاشێ دهێتە زانین (نێزیکی). ئەندرۆید مۆدێلێ دروست دیار دکەت.</div></div>
+    <div class="card"><h2>زمان</h2><div id="lng"></div><div style="height:10px"></div><h2 style="font-size:13px;color:var(--mut)">زمانێ مۆبایلا وان</h2><div id="tlng"></div></div>
     <div class="card"><h2>ئامێر و براوزەر</h2><div id="dev"></div><div style="height:10px"></div><div id="br"></div></div>
     <div class="card"><h2>چەند شاشە دیتینە <small>ژ ٧ شاشەیان</small></h2><div id="reach"></div></div>
     <div class="card"><h2>کلیک ل سەر لینکان</h2><div id="clicks"></div></div>
@@ -103,7 +105,7 @@ tr.on td:first-child::before{content:'';display:inline-block;width:7px;height:7p
   <div class="card">
     <h2>هەمی سەردان <small id="tblSub"></small></h2>
     <div class="tbl"><table>
-      <thead><tr><th>دەم</th><th>سەرچاوە</th><th>جهـ</th><th>ئامێر</th><th>چەند مایە</th><th>شاشە</th><th>کلیک</th><th>جۆر</th></tr></thead>
+      <thead><tr><th>دەم</th><th>سەرچاوە</th><th>جهـ</th><th>مۆبایل / ئامێر</th><th>چەند مایە</th><th>شاشە</th><th>کلیک</th><th>جۆر</th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <div class="note">ئەڤ داتایە بێ ناڤ و بێ IP یە: ب تنێ وەلات، باژێر، ئامێر و دەم. «چەند مایە» ئەو دەمە یێ وێبسایت ل بەر چاڤێن وان ڤەکری. خالا کەسک = نوکە ل سەر وێبسایتێ نە.</div>
@@ -115,6 +117,24 @@ tr.on td:first-child::before{content:'';display:inline-block;width:7px;height:7p
 const $ = (s) => document.querySelector(s);
 const SCREENS = ['سۆشیال', 'دەربارە', 'پرۆگرام', 'باشترین کار', 'براند', 'کۆرسێن VIP', 'کۆمپانی'];
 const CLICK = { instagram: 'ئینستاگرام', whatsapp: 'واتسئاپ', telegram: 'تێلێگرام', tiktok: 'تیکتۆک', reel: 'ریلس', other: 'یێن دی' };
+const KRD = { AR: 'هەولێر', DA: 'دهۆک', SU: 'سلێمانی', HA: 'هەڵەبجە' };
+const IQ = { BG: 'بەغدا', NI: 'نەینەوا', KI: 'کەرکووک', BA: 'بەسرە', AN: 'ئەنبار', BB: 'بابل', DI: 'دیالە', DQ: 'زیقار', KA: 'کەربەلا', MA: 'میسان', MU: 'موسەننا', NA: 'نەجەف', QA: 'قادسیە', SD: 'سەلاحەدین', WA: 'واست' };
+const area = (s) => s.cc === 'IQ' ? (KRD[s.reg] ? 'هەرێما کوردستانێ' : 'عێراق' + (IQ[s.reg] ? ' — ' + IQ[s.reg] : '')) : ccName(s.cc);
+// iPhones don't send their model: estimate from screen size (points)
+const IPH = { '375x667': 'SE / 8', '414x736': '8 Plus', '375x812': 'X / 11 Pro / 12–13 mini', '414x896': 'XR / 11 / 11 Pro Max', '390x844': '12 / 13 / 14',
+  '428x926': '12–13 Pro Max / 14 Plus', '393x852': '14 Pro / 15 / 15 Pro / 16', '430x932': '14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus',
+  '402x874': '16 Pro / 17 / 17 Pro', '440x956': '16 Pro Max / 17 Pro Max', '420x912': 'Air' };
+function phone(s) {
+  if (s.os === 'iOS') {
+    if (s.dev === 'Tablet') return 'iPad';
+    const [w, h] = (s.scr || '').split('x').map(Number), k = Math.min(w, h) + 'x' + Math.max(w, h);
+    return 'iPhone ' + (IPH[k] || '');
+  }
+  if (s.model) return /^SM-/.test(s.model) ? 'Samsung ' + s.model : s.model;
+  return s.os === 'Android' ? 'Android' : (DEV[s.dev] || s.dev) + ' · ' + s.os;
+}
+const LNG = { ku: 'کوردی', en: 'English', ar: 'عەرەبی' };
+const TL = { ckb: 'کوردی', ku: 'کوردی', kmr: 'کوردی', ar: 'عەرەبی', en: 'ئینگلیزی', tr: 'تورکی', fa: 'فارسی', de: 'ئەڵمانی', sv: 'سویدی', fr: 'فەڕەنسی', nl: 'هۆڵەندی', ru: 'ڕووسی' };
 const DEV = { Mobile: 'مۆبایل', Desktop: 'کۆمپیوتەر', Tablet: 'تابلێت' };
 const region = new Intl.DisplayNames(['ckb', 'ar', 'en'], { type: 'region' });
 const ccName = (c) => { if (!c) return 'نەدیار'; try { return region.of(c) || c; } catch { return c; } };
@@ -188,7 +208,10 @@ function render() {
   const T = S.length || 1;
   bars($('#src'), count(S, (s) => s.src || 'Direct'), T, (k) => esc(k === 'Direct' ? 'ڕاستەوخۆ (لینک / بایۆ)' : k));
   bars($('#cc'), count(S, (s) => s.cc || ''), T, (k) => `${flag(k)} ${esc(ccName(k))}`);
-  bars($('#city'), count(S, (s) => s.city ? `${s.city}${s.cc ? ' · ' + s.cc : ''}` : null), T);
+  bars($('#area'), count(S, (s) => s.cc ? area(s) : null), T, (k) => esc(k));
+  bars($('#phone'), count(S, (s) => s.dev === 'Desktop' ? null : phone(s)), Math.max(1, S.filter((s) => s.dev !== 'Desktop').length), (k) => `<span class="lat">${esc(k)}</span>`, 8);
+  bars($('#lng'), count(S, (s) => s.lang || 'ku'), T, (k) => esc(LNG[k] || k), 3);
+  bars($('#tlng'), count(S, (s) => s.tl ? (TL[s.tl.toLowerCase().split('-')[0]] || s.tl) : null), T, (k) => esc(k), 5);
   bars($('#dev'), count(S, (s) => s.dev), T, (k) => esc(DEV[k] || k), 4);
   bars($('#br'), count(S, (s) => `${s.os} · ${s.br}`), T, (k) => `<span class="lat">${esc(k)}</span>`, 5);
   const reach = SCREENS.map((n, i) => [`${i + 1}. ${n}`, S.filter((s) => (s.sl || '').split(',').includes(String(i + 1))).length]);
@@ -202,7 +225,7 @@ function render() {
     const clicks = Object.keys(s).filter((k) => k.startsWith('c_')).map((k) => `<span class="pill">${esc(CLICK[k.slice(2)] || k.slice(2))} ×${esc(s[k])}</span>`).join('') || '—';
     const n = (s.sl || '').split(',').filter(Boolean).length;
     return `<tr class="${now - +s.last < 40000 ? 'on' : ''}"><td class="lat">${fmtTime(s.t0)}</td><td>${esc(s.src === 'Direct' ? 'ڕاستەوخۆ' : s.src)}</td>
-      <td>${flag(s.cc)} ${esc(s.city || ccName(s.cc))}</td><td>${esc(DEV[s.dev] || s.dev)} · <span class="lat" style="color:var(--mut)">${esc(s.os)}</span></td>
+      <td>${flag(s.cc)} ${esc(area(s))}${s.city ? ` <span style="color:var(--mut);font-size:11px">~${esc(s.city)}</span>` : ''}</td><td class="lat">${esc(phone(s))}</td>
       <td class="lat">${fmtDur(s.dur)}</td><td class="lat">${n} / 7</td><td>${clicks}</td><td>${s.new === '1' ? 'نوی' : '<span style="color:var(--mut)">دووبارە</span>'}</td></tr>`;
   }).join('') || '<tr><td colspan="8" class="empty">هێشتا چ سەردان نینن</td></tr>';
 }
