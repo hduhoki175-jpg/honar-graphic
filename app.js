@@ -98,7 +98,7 @@ const T = {
 const app = document.getElementById('app');
 const slides = [...document.querySelectorAll('.slide')];
 const barsEl = document.getElementById('bars');
-const logo = document.getElementById('logo');
+const bgl = document.getElementById('bgl');
 const countEl = document.getElementById('count');
 const nextBtn = document.getElementById('next');
 const DEFAULT_DUR = 7000;
@@ -114,7 +114,7 @@ function show(i) {
   const s = slides[cur];
   const root = document.documentElement.style;
   root.setProperty('--a', s.dataset.a); root.setProperty('--t', s.dataset.t); root.setProperty('--on', s.dataset.on);
-  logo.src = s.dataset.logo;
+  bgl.style.opacity = 0; setTimeout(() => { bgl.src = s.dataset.logo; bgl.style.opacity = ''; }, 250);
   countEl.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
   fills.forEach((f, k) => { f.style.width = k < cur ? '100%' : '0'; });
   s.scrollTop = 0;
@@ -174,22 +174,22 @@ document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('clic
 
 /* ---------------- video cards ---------------- */
 const PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
-function media(v) {
+function media(v, logoSrc) {
   return v.video
     ? `<video src="${v.video}" muted loop playsinline autoplay preload="metadata"></video>`
-    : `<div class="ph"><img src="assets/logo-outline.png" alt=""><span>${T[lang].soon}</span></div>`;
+    : `<div class="ph"><img src="${logoSrc}" alt=""><span>${T[lang].soon}</span></div>`;
 }
 function renderCards() {
   const best = document.getElementById('bestTrack');
   best.innerHTML = BEST_WORK.map((w, i) => ({ w, i })).reverse().map(({ w, i }) => `
     <a class="wcard big" href="${w.link || '#'}" ${w.link ? 'target="_blank" rel="noopener"' : ''} aria-label="${w.title[lang]}">
-      ${media(w)}
+      ${media(w, 'assets/logo-blue.png')}
       ${i === 0 ? `<span class="live gl" dir="auto"><i></i>${T[lang].live}</span>` : ''}
       <span class="cap gld" dir="${document.documentElement.dir}"><b>${w.title[lang]}</b><span class="play" style="color:var(--on)">${PLAY}</span></span>
     </a>`).join('');
   const reel = (r, i) => `
     <a class="wcard reel" href="${r.link}" target="_blank" rel="noopener" aria-label="Reel ${i + 1}">
-      ${media(r)}
+      ${media(r, 'assets/logo-darkred.png')}
       <span class="rtag gl">${T[lang][r.type]}</span>
       <span class="play" style="color:var(--on)">${PLAY}</span>
     </a>`;
@@ -279,6 +279,13 @@ gtr.addEventListener('click', () => {
   else master.gain.setTargetAtTime(0, now, 0.15);
   gtr.classList.toggle('playing', playing); gtr.setAttribute('aria-pressed', String(playing));
 });
+
+/* ---------------- fit stage to screen ---------------- */
+function fit() {
+  const vv = window.visualViewport, w = vv ? vv.width : innerWidth, h = vv ? vv.height : innerHeight;
+  app.style.setProperty('--s', Math.min(w / 390, h / 844));
+}
+addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit); fit();
 
 /* ---------------- start ---------------- */
 setLang(lang);
