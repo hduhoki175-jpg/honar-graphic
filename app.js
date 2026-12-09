@@ -283,7 +283,17 @@ gtr.addEventListener('click', () => {
 /* ---------------- fit stage to screen ---------------- */
 function fit() {
   const vv = window.visualViewport, w = vv ? vv.width : innerWidth, h = vv ? vv.height : innerHeight;
-  app.style.setProperty('--s', Math.min(w / 390, h / 844));
+  if (w < 600) {
+    // phone: fill the whole screen, scale content so 390x844 always fits
+    const s = Math.min(w / 390, h / 844);
+    app.style.setProperty('--s', s);
+    app.style.width = (w / s) + 'px';
+    app.style.height = (h / s) + 'px';
+  } else {
+    // desktop: phone-shaped frame in the middle
+    app.style.setProperty('--s', Math.min(1, (h - 40) / 844));
+    app.style.width = '390px'; app.style.height = '844px';
+  }
 }
 addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit); fit();
 
