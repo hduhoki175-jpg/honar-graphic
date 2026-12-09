@@ -149,3 +149,23 @@ img{display:block}
 .wide .bleed{margin-inline:0}
 .wide #reelsB{display:none}
 .wide .wcard.reel{width:150px}
+
+/* video cards: no long-press menu, glow while playing */
+.wcard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.wcard video{pointer-events:none}
+.wcard.playing{transform:scale(1.03);border-color:var(--a);box-shadow:0 0 24px color-mix(in srgb,var(--a) 50%,transparent)}
+.wcard.playing .play{opacity:0}
+/* "open on Instagram?" dialog */
+.ask{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .2s}
+.ask[hidden]{display:none}
+.askc{width:100%;max-width:330px;border-radius:24px;padding:22px 20px 18px;text-align:center}
+.aski{display:inline-flex;width:52px;height:52px;border-radius:16px;align-items:center;justify-content:center;background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff;margin-bottom:10px}
+.askc h3{margin:0 0 6px;font-size:18px}
+.askc p{margin:0 0 16px;font-size:14px;line-height:1.7;color:var(--mut)}
+.askc p b{color:#fff}
+.askb{display:flex;flex-direction:column;gap:8px}
+.askb button{width:100%;font:inherit;font-weight:700;cursor:pointer;border:0}
+.askno{min-height:44px;border-radius:14px;color:#fff}
+.toast{position:absolute;left:50%;bottom:96px;z-index:61;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:10px 16px;border-radius:16px;font-size:13px;white-space:nowrap;transition:opacity .3s,transform .3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@keyframes fadeIn{from{opacity:0}}

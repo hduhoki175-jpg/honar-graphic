@@ -2,23 +2,24 @@
    honar.graphic — story portfolio
    ---------------------------------------------------------
    ✏️  EDIT YOUR VIDEOS HERE
-   video: link to an .mp4 file (short, muted, loops)
-   link:  where a click goes (Instagram reel, etc.)
+   video: the video file, e.g. 'videos/4mbsoft.mp4'
+   link:  the Instagram reel it opens (after the visitor says yes)
+   brand: the company name shown in the question
    ========================================================= */
 const BEST_WORK = [
-  { video: '', link: '', title: { ku: 'کارێ ١', en: 'Work 1', ar: 'العمل ١' } },
-  { video: '', link: '', title: { ku: 'کارێ ٢', en: 'Work 2', ar: 'العمل ٢' } },
-  { video: '', link: '', title: { ku: 'کارێ ٣', en: 'Work 3', ar: 'العمل ٣' } },
-  { video: '', link: '', title: { ku: 'کارێ ٤', en: 'Work 4', ar: 'العمل ٤' } },
-  { video: '', link: '', title: { ku: 'کارێ ٥', en: 'Work 5', ar: 'العمل ٥' } },
+  { video: '', link: '', brand: '', title: { ku: 'کارێ ١', en: 'Work 1', ar: 'العمل ١' } },
+  { video: '', link: '', brand: '', title: { ku: 'کارێ ٢', en: 'Work 2', ar: 'العمل ٢' } },
+  { video: '', link: '', brand: '', title: { ku: 'کارێ ٣', en: 'Work 3', ar: 'العمل ٣' } },
+  { video: '', link: '', brand: '', title: { ku: 'کارێ ٤', en: 'Work 4', ar: 'العمل ٤' } },
+  { video: '', link: '', brand: '', title: { ku: 'کارێ ٥', en: 'Work 5', ar: 'العمل ٥' } },
 ];
 const IG_REELS = 'https://www.instagram.com/honar.designer/reels/';
 const BRAND_REELS = [
-  { video: '', link: IG_REELS, type: 'edit' }, { video: '', link: IG_REELS, type: 'design' },
-  { video: '', link: IG_REELS, type: 'edit' }, { video: '', link: IG_REELS, type: 'design' },
-  { video: '', link: IG_REELS, type: 'edit' }, { video: '', link: IG_REELS, type: 'design' },
-  { video: '', link: IG_REELS, type: 'edit' }, { video: '', link: IG_REELS, type: 'design' },
-  { video: '', link: IG_REELS, type: 'edit' }, { video: '', link: IG_REELS, type: 'design' },
+  { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
+  { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
+  { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
+  { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
+  { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
 ];
 
 /* ---------------- translations ---------------- */
@@ -35,7 +36,7 @@ const T = {
     c_ps: 'دیزاین', c_ai: 'لۆگۆ و ڤێکتەر', c_pr: 'مۆنتاژ', c_ae: 'مۆشن گرافیک', c_dr: 'ڕەنگ و مۆنتاژ', c_vn: 'مۆنتاژ ب مۆبایلێ', c_cc: 'ریلس و تیکتۆک', c_pa: 'دیزاین ب مۆبایلێ',
     toolsNote: 'ژ کۆمپیوتەرێ هەتا مۆبایلێ — ئەز دشێم ل هەر جهەکی کاری ب کوالێتیەکا بلند بکەم.',
     bestLbl: 'کارێن هەلبژارتی', bestTitle: 'باشترین کارێن من', bestHint: 'ب خۆ دلڤن · تو ژی دشێی بکێشی · کلیک بکە دا ڤەببیت',
-    drag: 'بکێشە بۆ چەپێ و ڕاستێ', live: 'لایڤ', soon: 'ڤیدیۆ دێ ئێت',
+    drag: 'بکێشە بۆ چەپێ و ڕاستێ', live: 'لایڤ', soon: 'ڤیدیۆ دێ ئێت', askT: 'بچییە ناڤ ئینستاگرامێ؟', askB: 'ئەرێ تە دڤێت ڤی ڤیدیۆیی ل ناڤ ئینستاگراما <b>{b}</b> ببینی؟', askP: 'ئەرێ تە دڤێت ڤی ڤیدیۆیی ل ناڤ ئینستاگرامێ ببینی؟', yes: 'بەلێ، ڤەکە', no: 'نە، ل ڤێرێ', holdHint: 'دەستێ خۆ ل سەر ڤیدیۆیێ بهێلە دا کار بکەت',
     reelsLbl: 'پۆرتفۆلیۆ', reelsTitle: 'کارێن من بۆ براندان', reelsHint: 'دیزاین و مۆنتاژ · بکێشە بۆ هەردوو لایان · کلیک ← ریلس ل ئینستاگرامێ',
     design: 'دیزاین', edit: 'مۆنتاژ',
     learnLbl: 'فێربوون · VIP', coursesTitle: 'کۆرسێن VIP', coursesSub: 'دیزاین و مۆنتاژ · یەک بۆ یەک · هەر کۆرسەک ١ هەیڤ · ژ سەرەتاییێ هەتا پرۆفیشنال',
@@ -58,7 +59,7 @@ const T = {
     c_ps: 'Design', c_ai: 'Logos & vector', c_pr: 'Editing', c_ae: 'Motion graphics', c_dr: 'Color & editing', c_vn: 'Mobile editing', c_cc: 'Reels & TikTok', c_pa: 'Mobile design',
     toolsNote: 'From desktop to phone — I can deliver high-quality work anywhere.',
     bestLbl: 'Selected work', bestTitle: 'My best work', bestHint: 'Moves on its own · drag it too · tap to open',
-    drag: 'Drag left and right', live: 'LIVE', soon: 'Video coming soon',
+    drag: 'Drag left and right', live: 'LIVE', soon: 'Video coming soon', askT: 'Open on Instagram?', askB: 'Do you want to watch this video on <b>{b}</b>’s Instagram?', askP: 'Do you want to watch this video on Instagram?', yes: 'Yes, open it', no: 'No, stay here', holdHint: 'Press and hold the video to play it',
     reelsLbl: 'Portfolio', reelsTitle: 'My work for brands', reelsHint: 'Design & editing · drag both ways · tap → Instagram reel',
     design: 'Design', edit: 'Editing',
     learnLbl: 'Learn · VIP', coursesTitle: 'VIP courses', coursesSub: 'Design & editing · one-to-one · 1 month each · beginner to professional',
@@ -81,7 +82,7 @@ const T = {
     c_ps: 'تصميم', c_ai: 'شعارات وفيكتور', c_pr: 'مونتاج', c_ae: 'موشن جرافيك', c_dr: 'تلوين ومونتاج', c_vn: 'مونتاج بالموبايل', c_cc: 'ريلز وتيك توك', c_pa: 'تصميم بالموبايل',
     toolsNote: 'من الكمبيوتر إلى الموبايل — أقدّم عملاً بجودة عالية في أي مكان.',
     bestLbl: 'أعمال مختارة', bestTitle: 'أفضل أعمالي', bestHint: 'تتحرك تلقائياً · يمكنك السحب · اضغط للفتح',
-    drag: 'اسحب يميناً ويساراً', live: 'مباشر', soon: 'الفيديو قريباً',
+    drag: 'اسحب يميناً ويساراً', live: 'مباشر', soon: 'الفيديو قريباً', askT: 'فتح في إنستغرام؟', askB: 'هل تريد مشاهدة هذا الفيديو على إنستغرام <b>{b}</b>؟', askP: 'هل تريد مشاهدة هذا الفيديو على إنستغرام؟', yes: 'نعم، افتحه', no: 'لا، هنا', holdHint: 'اضغط مطولاً على الفيديو لتشغيله',
     reelsLbl: 'معرض الأعمال', reelsTitle: 'أعمالي للعلامات التجارية', reelsHint: 'تصميم ومونتاج · اسحب بالاتجاهين · اضغط ← ريلز إنستغرام',
     design: 'تصميم', edit: 'مونتاج',
     learnLbl: 'تعلّم · VIP', coursesTitle: 'كورسات VIP', coursesSub: 'تصميم ومونتاج · فردي · كل كورس شهر واحد · من المبتدئ إلى المحترف',
@@ -102,7 +103,7 @@ const bgl = document.getElementById('bgl');
 const countEl = document.getElementById('count');
 const nextBtn = document.getElementById('next');
 const DEFAULT_DUR = 7000;
-let cur = 0, elapsed = 0, held = false, last = performance.now();
+let cur = 0, elapsed = 0, held = false, askOpen = false, last = performance.now();
 let lang = localStorage.getItem('hg-lang') || 'ku';
 
 slides.forEach(() => { const b = document.createElement('div'); b.className = 'bar'; b.appendChild(document.createElement('i')); barsEl.appendChild(b); });
@@ -125,7 +126,7 @@ const go = (d) => show(cur + d);
 
 function tick(now) {
   const dt = now - last; last = now;
-  if (!held && !document.hidden) {
+  if (!held && !askOpen && !document.hidden) {
     elapsed += dt;
     const dur = +(slides[cur].dataset.dur || DEFAULT_DUR);
     fills[cur].style.width = Math.min(100, (elapsed / dur) * 100) + '%';
@@ -177,19 +178,19 @@ document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('clic
 const PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
 function media(v, logoSrc) {
   return v.video
-    ? `<video src="${v.video}" muted loop playsinline autoplay preload="metadata"></video>`
+    ? `<video src="${v.video}#t=0.1" muted loop playsinline preload="metadata" disablepictureinpicture></video>`
     : `<div class="ph"><img src="${logoSrc}" alt=""><span>${T[lang].soon}</span></div>`;
 }
 function renderCards() {
   const best = document.getElementById('bestTrack');
   best.innerHTML = BEST_WORK.map((w, i) => ({ w, i })).reverse().map(({ w, i }) => `
-    <a class="wcard big" href="${w.link || '#'}" ${w.link ? 'target="_blank" rel="noopener"' : ''} aria-label="${w.title[lang]}">
+    <a class="wcard big" href="${w.link || '#'}" data-brand="${w.brand || ''}" draggable="false" aria-label="${w.title[lang]}">
       ${media(w, 'assets/logo-blue.png')}
       ${i === 0 ? `<span class="live gl" dir="auto"><i></i>${T[lang].live}</span>` : ''}
       <span class="cap gld" dir="${document.documentElement.dir}"><b>${w.title[lang]}</b><span class="play" style="color:var(--on)">${PLAY}</span></span>
     </a>`).join('');
   const reel = (r, i) => `
-    <a class="wcard reel" href="${r.link}" target="_blank" rel="noopener" aria-label="Reel ${i + 1}">
+    <a class="wcard reel" href="${r.link}" data-brand="${r.brand || ''}" draggable="false" aria-label="Reel ${i + 1}">
       ${media(r, 'assets/logo-darkred.png')}
       <span class="rtag gl">${T[lang][r.type]}</span>
       <span class="play" style="color:var(--on)">${PLAY}</span>
@@ -213,7 +214,7 @@ function autoScroll(el, dir) {
   el.addEventListener('mousedown', (e) => { dragging = true; moved = false; sx = e.clientX; sl = el.scrollLeft; pause(); });
   window.addEventListener('mousemove', (e) => { if (!dragging) return; const d = e.clientX - sx; if (Math.abs(d) > 4) moved = true; el.scrollLeft = sl - d; });
   window.addEventListener('mouseup', () => { if (dragging) { dragging = false; resume(); } });
-  el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   (function step() {
     const slide = el.closest('.slide');
     if (slide.classList.contains('active') && !hold && !wait) {
@@ -297,6 +298,44 @@ function fit() {
 }
 addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit); fit();
 
+/* ---------------- video cards: tap → ask to open Instagram · press & hold → play here ---------------- */
+const ask = document.getElementById('ask'), toast = document.getElementById('toast');
+let askLink = '', holdT = 0, holdVid = null, wasHold = false, hx = 0, hy = 0, toastT;
+function openAsk(card) {
+  const b = card.dataset.brand;
+  askLink = card.getAttribute('href');
+  document.getElementById('askT').textContent = T[lang].askT;
+  document.getElementById('askX').innerHTML = b ? T[lang].askB.replace('{b}', b.replace(/[<>&"]/g, '')) : T[lang].askP;
+  document.getElementById('askYes').textContent = T[lang].yes;
+  document.getElementById('askNo').textContent = T[lang].no;
+  ask.hidden = false; askOpen = true;
+}
+function closeAsk() { ask.hidden = true; askOpen = false; }
+function showToast(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 2600); }
+document.getElementById('askYes').addEventListener('click', () => {
+  const link = askLink; closeAsk();
+  if (window.hgClick) hgClick(/\/reels?\//.test(link) ? 'reel' : 'instagram');
+  window.open(link, '_blank', 'noopener');
+});
+document.getElementById('askNo').addEventListener('click', () => { closeAsk(); showToast(T[lang].holdHint); });
+ask.addEventListener('click', (e) => { if (e.target === ask) closeAsk(); });
+function stopHold() { clearTimeout(holdT); if (holdVid) { holdVid.pause(); holdVid.closest('.wcard').classList.remove('playing'); holdVid = null; } }
+app.addEventListener('pointerdown', (e) => {
+  const card = e.target.closest('.wcard'); if (!card) return;
+  wasHold = false; hx = e.clientX; hy = e.clientY;
+  const v = card.querySelector('video'); if (!v) return;
+  holdT = setTimeout(() => { wasHold = true; holdVid = v; card.classList.add('playing'); v.play().catch(() => {}); }, 220);
+});
+app.addEventListener('pointermove', (e) => { if (Math.abs(e.clientX - hx) > 10 || Math.abs(e.clientY - hy) > 10) { if (!holdVid) clearTimeout(holdT); } });
+['pointerup', 'pointercancel'].forEach((ev) => addEventListener(ev, stopHold));
+app.addEventListener('contextmenu', (e) => { if (e.target.closest('.wcard')) e.preventDefault(); });
+app.addEventListener('click', (e) => {
+  const card = e.target.closest('.wcard'); if (!card) return;
+  e.preventDefault();
+  if (wasHold) { wasHold = false; return; }
+  if (card.getAttribute('href') && card.getAttribute('href') !== '#') openAsk(card);
+});
+
 /* ---------------- visit analytics (anonymous: no IP, no names) ---------------- */
 (function () {
   const API = 'https://honar-graphic.vercel.app/api/track';
@@ -314,6 +353,7 @@ addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEv
   };
   const state = () => ({ dur: dur(), sl: [...seen].sort((a, b) => a - b).join(','), lang });
   window.hgSeen = (i) => seen.add(i + 1);
+  window.hgClick = (name) => send(Object.assign({ e: 'click', name }, state()), true);
   seen.add(cur + 1);
   send({ e: 'start', isNew, ref: document.referrer, utm: q.get('utm_source') || q.get('ref') || '',
     ua: navigator.userAgent, w: screen.width, h: screen.height, tl: navigator.language, host: location.hostname });
@@ -324,7 +364,7 @@ addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEv
   });
   addEventListener('pagehide', () => send(Object.assign({ e: 'ping' }, state()), true));
   document.addEventListener('click', (ev) => {
-    const a = ev.target.closest('a[href]'); if (!a) return;
+    const a = ev.target.closest('a[href]'); if (!a || a.classList.contains('wcard')) return;
     const h = a.href;
     const name = /instagram\.com\/reel|\/reels/.test(h) ? 'reel' : /instagram/.test(h) ? 'instagram' : /tiktok/.test(h) ? 'tiktok'
       : /wa\.me|whatsapp/.test(h) ? 'whatsapp' : /t\.me|telegram/.test(h) ? 'telegram' : 'other';
