@@ -30,7 +30,8 @@ img{display:block}
 .nm i{font-style:normal;color:var(--a);padding:0 2px;transition:color .5s}
 .tools-r{display:flex;align-items:center;gap:10px}
 .count{font-size:13px;color:var(--mut)}
-.gtr{position:relative;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.gtr{position:relative;height:42px;padding:0 14px 0 12px;border-radius:21px;display:flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:13px;font-weight:700;color:#fff;cursor:pointer}
+.gtr .note{color:var(--a)}
 .eqs{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);display:none;gap:2px;align-items:flex-end;height:10px}
 .gtr.playing .eqs{display:flex}.gtr.playing svg{animation:wob 1.4s ease-in-out infinite}
 .gtr.playing{border-color:var(--a)}
@@ -75,15 +76,15 @@ img{display:block}
 
 /* 2 */
 .me{display:flex;gap:16px;align-items:flex-end}
-.me img{flex:none;width:104px;height:128px;border-radius:18px;border:2px solid var(--a);object-fit:cover;object-position:56% 30%}
+.me img{flex:none;width:96px;height:116px;border-radius:18px;border:2px solid var(--a);object-fit:cover;object-position:56% 30%}
 .me h1{margin:0;font-size:22px;line-height:1.4;font-weight:900}
-.bio{margin:0;font-size:14px;line-height:1.65;color:#C9C9CF}
+.bio{margin:0;font-size:13.5px;line-height:1.6;color:#C9C9CF}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{border-radius:18px;padding:14px 10px;text-align:center}
-.stat b{display:block;font-size:32px;font-weight:700}
+.stat{border-radius:18px;padding:10px;text-align:center}
+.stat b{display:block;font-size:28px;font-weight:700}
 .stat b.ac{color:var(--a)}
 .stat span{font-size:12px;color:#C9C9CF}
-.rows .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.rows .row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .rows .row:last-child{border-bottom:0}
 .rows b{font-size:15px}.rows span{font-size:12px;color:var(--mut)}
 
@@ -96,10 +97,10 @@ img{display:block}
 .app-t span{font-size:11px;color:var(--mut)}
 
 /* sliders */
-.trk{display:flex;gap:12px;overflow-x:auto;padding:0 24px;scrollbar-width:none}
+.trk{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:0 24px;scrollbar-width:none;touch-action:pan-x;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .trk::-webkit-scrollbar{display:none}
 .wcard{flex:none;position:relative;display:block;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#0B0C14;transition:transform .25s}
-.wcard:hover{transform:scale(1.02)}
+@media (hover:hover){.wcard:hover{transform:scale(1.02)}}
 .wcard.big{width:205px;aspect-ratio:9/16}
 .wcard.reel{width:130px;aspect-ratio:9/16;border-radius:16px}
 .wcard video,.wcard .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -153,7 +154,7 @@ img{display:block}
 /* video cards: no long-press menu, glow while playing */
 .wcard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .wcard video{pointer-events:none}
-.wcard.playing{transform:scale(1.03);border-color:var(--a);box-shadow:0 0 24px color-mix(in srgb,var(--a) 50%,transparent)}
+.wcard.playing{border-color:var(--a);box-shadow:0 0 24px color-mix(in srgb,var(--a) 50%,transparent)}
 .wcard.playing .play{opacity:0}
 /* "open on Instagram?" dialog */
 .ask{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .2s}
@@ -175,3 +176,7 @@ img{display:block}
 .zoom video{height:100%;max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:24px;border:2px solid var(--a);box-shadow:0 0 50px color-mix(in srgb,var(--a) 45%,transparent);transform:scale(.6);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
 .zoom.on{opacity:1;visibility:visible}
 .zoom.on video{transform:scale(1)}
+
+/* no text selection / callouts anywhere in the story (stops iPhone long-press menus) */
+.app{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.wcard{cursor:pointer;outline:none}

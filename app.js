@@ -7,7 +7,7 @@
    brand: the company name shown in the question
    ========================================================= */
 const BEST_WORK = [
-  { video: 'videos/web/jwan.mp4', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', title: { ku: 'م. ژوان', en: 'Ms. Jwan', ar: 'م. جوان' } },
+  { video: 'videos/web/jwan.mp4', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', title: { ku: 'م. جوان', en: 'Ms. Jwan', ar: 'م. جوان' } },
   { video: 'videos/web/ehsan.mp4', link: 'https://www.instagram.com/reel/DeClSBmM2Af/', brand: 'Mr. Ehsan', title: { ku: 'م. ئیحسان', en: 'Mr. Ehsan', ar: 'م. إحسان' } },
   { video: 'videos/web/bekas.mp4', link: 'https://www.instagram.com/reel/DgVUWXItkp8/', brand: 'Mr. Bekas', title: { ku: 'م. بێکەس', en: 'Mr. Bekas', ar: 'م. بيكس' } },
   { video: 'videos/web/amed.mp4', link: 'https://www.instagram.com/reel/Dgfnd0BzE_v/', brand: 'Mr. Amed', title: { ku: 'م. ئامەد', en: 'Mr. Amed', ar: 'م. آمد' } },
@@ -28,10 +28,10 @@ const T = {
   ku: {
     tag: 'دیزاینەر و مۆنتاژکەر', name: 'هونەر نزار حسن', ig: 'ئینستاگرام', tt: 'تیکتۆک', wa: 'واتسئاپ', tg: 'تێلێگرام',
     next: 'بۆ پێشڤە', restart: 'دووبارە ژ دەستپێکێ', music: 'مۆزیکا گیتارێ',
-    who: 'ئەز کێمە؟', hello: 'سلاڤ، ئەز<br>هونەر نزار حسن م',
-    bio: 'دیزاینەرێ گرافیکی و مۆنتاژکەرێ ڤیدیۆیانم. ب دیزاین و ڤیدیۆیێن جوان، براندان دگەهینمە خەڵکی و سۆشیالا وان زیندی دکەم.',
+    who: 'ئەز کێمە؟', hello: 'سلاڤ، ئەز<br>هونەر نزار حسن',
+    bio: 'دیزاینەرێ گرافیکی، مۆنتاژکەر و ڤیدیۆگرافەرم. ناڤەرۆکێن سۆشیالێ دنڤیسم و دیجیتال مارکێتینگێ بۆ براندان دکەم، دا بگەهنە خەڵکی و سۆشیالا وان زیندی ببیت.',
     years: 'ساڵێن ئەزموونێ', worked: 'کارکرن دگەل براند و جهان', whatIDo: 'چ کار دکەم',
-    s1: 'دیزاینا پۆستەران', s2: 'لۆگۆ و براندینگ', s3: 'مۆنتاژا ریلسان', s4: 'مۆشن گرافیک', s5: 'بڕێڤەبرنا سۆشیالێ',
+    s1: 'دیزاینا پۆستەران', s2: 'لۆگۆ و براندینگ', s3: 'مۆنتاژا ریلسان', s4: 'مۆشن گرافیک', s5: 'بڕێڤەبرنا سۆشیالێ', s6: 'ڤیدیۆگرافی', s7: 'نڤیسینا ناڤەرۆکێن سۆشیالێ', s8: 'دیجیتال مارکێتینگ', musicLbl: 'مۆزیک',
     ongoing: 'کارێن بەردەوام', freelance: 'فرێلانس',
     toolsLbl: 'ئامرازێن من', toolsTitle: 'ئەو بەرنامێن<br>ئەز کار پێ دکەم',
     c_ps: 'دیزاین', c_ai: 'لۆگۆ و ڤێکتەر', c_pr: 'مۆنتاژ', c_ae: 'مۆشن گرافیک', c_dr: 'ڕەنگ و مۆنتاژ', c_vn: 'مۆنتاژ ب مۆبایلێ', c_cc: 'ریلس و تیکتۆک', c_pa: 'دیزاین ب مۆبایلێ',
@@ -52,9 +52,9 @@ const T = {
     tag: 'Graphic Designer & Video Editor', name: 'Honar Nizar Hassan', ig: 'Instagram', tt: 'TikTok', wa: 'WhatsApp', tg: 'Telegram',
     next: 'Next', restart: 'Start again', music: 'Guitar music',
     who: 'Who am I?', hello: "Hi, I'm<br>Honar Nizar Hassan",
-    bio: 'I’m a graphic designer and video editor. With strong design and engaging videos, I connect brands with people and bring their social media to life.',
+    bio: 'I’m a graphic designer, video editor and videographer. I also write social media content and run digital marketing, helping brands reach people and bring their social media to life.',
     years: 'Years of experience', worked: 'Brands & places worked with', whatIDo: 'What I do',
-    s1: 'Poster design', s2: 'Logo & branding', s3: 'Reels editing', s4: 'Motion graphics', s5: 'Social media management',
+    s1: 'Poster design', s2: 'Logo & branding', s3: 'Reels editing', s4: 'Motion graphics', s5: 'Social media management', s6: 'Videography', s7: 'Social media copywriting', s8: 'Digital marketing', musicLbl: 'Music',
     ongoing: 'Ongoing work', freelance: 'Freelance',
     toolsLbl: 'My tools', toolsTitle: 'The software<br>I work with',
     c_ps: 'Design', c_ai: 'Logos & vector', c_pr: 'Editing', c_ae: 'Motion graphics', c_dr: 'Color & editing', c_vn: 'Mobile editing', c_cc: 'Reels & TikTok', c_pa: 'Mobile design',
@@ -75,9 +75,9 @@ const T = {
     tag: 'مصمم جرافيك ومونتير', name: 'هونر نزار حسن', ig: 'إنستغرام', tt: 'تيك توك', wa: 'واتساب', tg: 'تيليجرام',
     next: 'التالي', restart: 'من البداية', music: 'موسيقى الغيتار',
     who: 'من أنا؟', hello: 'مرحباً، أنا<br>هونر نزار حسن',
-    bio: 'مصمم جرافيك ومونتير فيديو. أوصل العلامات التجارية إلى الناس بتصاميم وفيديوهات مميزة، وأجعل حساباتها على السوشيال ميديا نابضة بالحياة.',
+    bio: 'مصمم جرافيك ومونتير ومصوّر فيديو. أكتب محتوى السوشيال ميديا وأعمل في التسويق الرقمي، لأوصل العلامات التجارية إلى الناس وأجعل حساباتها نابضة بالحياة.',
     years: 'سنوات من الخبرة', worked: 'تعاملت مع علامات وأماكن', whatIDo: 'ماذا أقدّم',
-    s1: 'تصميم البوسترات', s2: 'الشعارات والهوية', s3: 'مونتاج الريلز', s4: 'موشن جرافيك', s5: 'إدارة السوشيال ميديا',
+    s1: 'تصميم البوسترات', s2: 'الشعارات والهوية', s3: 'مونتاج الريلز', s4: 'موشن جرافيك', s5: 'إدارة السوشيال ميديا', s6: 'تصوير الفيديو', s7: 'كتابة محتوى السوشيال', s8: 'التسويق الرقمي', musicLbl: 'موسيقى',
     ongoing: 'أعمال مستمرة', freelance: 'عمل حر',
     toolsLbl: 'أدواتي', toolsTitle: 'البرامج التي<br>أعمل عليها',
     c_ps: 'تصميم', c_ai: 'شعارات وفيكتور', c_pr: 'مونتاج', c_ae: 'موشن جرافيك', c_dr: 'تلوين ومونتاج', c_vn: 'مونتاج بالموبايل', c_cc: 'ريلز وتيك توك', c_pa: 'تصميم بالموبايل',
@@ -185,17 +185,17 @@ function media(v, logoSrc) {
 function renderCards() {
   const best = document.getElementById('bestTrack');
   best.innerHTML = BEST_WORK.map((w, i) => ({ w, i })).reverse().map(({ w, i }) => `
-    <a class="wcard big" href="${w.link || '#'}" data-brand="${w.brand || ''}" draggable="false" aria-label="${w.title[lang]}">
+    <div class="wcard big" role="button" tabindex="0" data-href="${w.link || ''}" data-brand="${w.brand || ''}" aria-label="${w.title[lang]}">
       ${media(w, 'assets/logo-blue.png')}
       ${i === 0 ? `<span class="live gl" dir="auto"><i></i>${T[lang].live}</span>` : ''}
       <span class="cap gld" dir="${document.documentElement.dir}"><b>${w.title[lang]}</b><span class="play" style="color:var(--on)">${PLAY}</span></span>
-    </a>`).join('');
+    </div>`).join('');
   const reel = (r, i) => `
-    <a class="wcard reel" href="${r.link}" data-brand="${r.brand || ''}" draggable="false" aria-label="Reel ${i + 1}">
+    <div class="wcard reel" role="button" tabindex="0" data-href="${r.link || ''}" data-brand="${r.brand || ''}" aria-label="Reel ${i + 1}">
       ${media(r, 'assets/logo-darkred.png')}
       <span class="rtag gl">${T[lang][r.type]}</span>
       <span class="play" style="color:var(--on)">${PLAY}</span>
-    </a>`;
+    </div>`;
   // laptop: all reels in one row; phone: two rows
   const half = app.classList.contains('wide') ? BRAND_REELS.length : Math.ceil(BRAND_REELS.length / 2);
   document.getElementById('reelsA').innerHTML = BRAND_REELS.slice(0, half).map(reel).reverse().join('');
@@ -210,6 +210,8 @@ function autoScroll(el, dir) {
   el.addEventListener('pointerenter', pause); el.addEventListener('pointerleave', resume);
   el.addEventListener('touchstart', pause, { passive: true }); el.addEventListener('touchend', resume);
   el.addEventListener('wheel', () => { pause(); resume(); }, { passive: true });
+  /* keep waiting while the finger's momentum is still moving the row, so the auto-move never fights it */
+  el.addEventListener('scroll', () => { if (hold && !dragging) resume(); }, { passive: true });
   /* mouse drag on desktop */
   let dragging = false, sx = 0, sl = 0, moved = false;
   el.addEventListener('mousedown', (e) => { dragging = true; moved = false; sx = e.clientX; sl = el.scrollLeft; pause(); });
@@ -304,7 +306,7 @@ const ask = document.getElementById('ask'), toast = document.getElementById('toa
 let askLink = '', holdT = 0, holdVid = null, wasHold = false, hx = 0, hy = 0, toastT;
 function openAsk(card) {
   const b = card.dataset.brand;
-  askLink = card.getAttribute('href');
+  askLink = card.dataset.href;
   document.getElementById('askT').textContent = T[lang].askT;
   document.getElementById('askX').innerHTML = b ? T[lang].askB.replace('{b}', b.replace(/[<>&"]/g, '')) : T[lang].askP;
   document.getElementById('askYes').textContent = T[lang].yes;
@@ -321,11 +323,28 @@ document.getElementById('askYes').addEventListener('click', () => {
 document.getElementById('askNo').addEventListener('click', () => { closeAsk(); showToast(T[lang].holdHint); });
 ask.addEventListener('click', (e) => { if (e.target === ask) closeAsk(); });
 const zoom = document.getElementById('zoom'), zv = zoom.querySelector('video');
+let soundOk = false, musicWas = false;
+// iPhone only lets a video play with sound after a tap: unlock the big player on the first tap (silent)
+function silentWav() {
+  const n = 800, b = new ArrayBuffer(44 + n), v = new DataView(b), s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  s(0, 'RIFF'); v.setUint32(4, 36 + n, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); s(36, 'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+}
+function unlockSound() {
+  if (soundOk || holdVid) return;
+  zv.muted = false; zv.src = silentWav();
+  const wav = zv.src;
+  zv.play().then(() => { if (zv.src === wav) zv.pause(); soundOk = true; }).catch(() => {});
+}
+addEventListener('pointerup', unlockSound, true); addEventListener('touchend', unlockSound, true);
 function stopHold() {
   clearTimeout(holdT);
   if (!holdVid) return;
-  zv.pause(); holdVid.currentTime = zv.currentTime;
+  zv.pause(); zv.currentTime = 0; holdVid.currentTime = 0.1;
   holdVid.closest('.wcard').classList.remove('playing'); zoom.classList.remove('on');
+  if (musicWas && ac) ac.resume();
   holdVid = null; askOpen = false;
 }
 app.addEventListener('pointerdown', (e) => {
@@ -334,10 +353,12 @@ app.addEventListener('pointerdown', (e) => {
   const v = card.querySelector('video'); if (!v) return;
   holdT = setTimeout(() => {
     wasHold = true; holdVid = v; askOpen = true; card.classList.add('playing');
+    musicWas = playing; if (playing && ac) ac.suspend();
     const src = v.getAttribute('src').split('#')[0];
     if (zv.getAttribute('src') !== src) zv.src = src;
-    zv.currentTime = v.currentTime > 0.2 ? v.currentTime : 0;
-    zoom.classList.add('on'); zv.play().catch(() => {});
+    zv.currentTime = 0; zv.muted = false;
+    zoom.classList.add('on');
+    zv.play().catch(() => { zv.muted = true; zv.play().catch(() => {}); });
   }, 220);
 });
 app.addEventListener('pointermove', (e) => { if (Math.abs(e.clientX - hx) > 10 || Math.abs(e.clientY - hy) > 10) { if (!holdVid) clearTimeout(holdT); } });
@@ -347,7 +368,7 @@ app.addEventListener('click', (e) => {
   const card = e.target.closest('.wcard'); if (!card) return;
   e.preventDefault();
   if (wasHold) { wasHold = false; return; }
-  if (card.getAttribute('href') && card.getAttribute('href') !== '#') openAsk(card);
+  if (card.dataset.href) openAsk(card);
 });
 
 /* ---------------- visit analytics (anonymous: no IP, no names) ---------------- */
