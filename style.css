@@ -144,3 +144,8 @@ img{display:block}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* laptop only: sliders stay inside the content column; reels in a single row */
+.wide .bleed{margin-inline:0}
+.wide #reelsB{display:none}
+.wide .wcard.reel{width:150px}

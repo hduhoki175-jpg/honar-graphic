@@ -193,7 +193,8 @@ function renderCards() {
       <span class="rtag gl">${T[lang][r.type]}</span>
       <span class="play" style="color:var(--on)">${PLAY}</span>
     </a>`;
-  const half = Math.ceil(BRAND_REELS.length / 2);
+  // laptop: all reels in one row; phone: two rows
+  const half = app.classList.contains('wide') ? BRAND_REELS.length : Math.ceil(BRAND_REELS.length / 2);
   document.getElementById('reelsA').innerHTML = BRAND_REELS.slice(0, half).map(reel).reverse().join('');
   document.getElementById('reelsB').innerHTML = BRAND_REELS.slice(half).map((r, i) => reel(r, i + half)).join('');
 }
@@ -290,6 +291,8 @@ function fit() {
   app.style.setProperty('--px', Math.max(24, (W - 680) / 2) + 'px');
   app.style.width = W + 'px';
   app.style.height = (h / s) + 'px';
+  const wide = w >= 900;
+  if (wide !== app.classList.contains('wide')) { app.classList.toggle('wide', wide); if (typeof lang !== 'undefined') renderCards(); }
 }
 addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit); fit();
 
