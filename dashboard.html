@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>داشبۆرد — honar.graphic</title>
+<link rel="icon" href="assets/logo-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070a;--card:#111117;--line:rgba(255,255,255,.09);--ink:#f4f4f6;--mut:#9a9aa6;--a:#E1262D;--a2:#F2474D;--good:#2fbf71}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Kufi Arabic',system-ui,sans-serif}
+.lat{font-family:'Space Grotesk',sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+header img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:56% 30%;border:2px solid var(--a);padding:2px}
+header h1{margin:0;font-size:20px}
+header small{color:var(--mut);font-size:12px;display:block}
+.sp{flex:1}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:7px 13px;border-radius:9px;font-size:13px;color:var(--mut)}
+.seg button.on{background:var(--a);color:#fff;font-weight:600}
+.btn{all:unset;cursor:pointer;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--mut)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(47,191,113,.6);animation:p 1.6s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.kpi b{display:block;font-size:30px;font-weight:700;margin-top:4px}
+.kpi span{color:var(--mut);font-size:13px}
+.kpi em{font-style:normal;color:var(--mut);font-size:12px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-bottom:12px}
+h2{margin:0 0 12px;font-size:15px;font-weight:600}
+h2 small{color:var(--mut);font-weight:400;font-size:12px;margin-inline-start:6px}
+.cols{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--line);direction:ltr}
+.cols div{flex:1;position:relative;height:100%;display:flex;align-items:flex-end}
+.cols div i{display:block;width:100%;background:var(--a);border-radius:4px 4px 0 0;min-height:0}
+.cols div:hover i{background:var(--a2)}
+.xax{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:6px;direction:ltr}
+.hb{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;align-items:center;gap:10px;font-size:13px;padding:5px 0}
+.hb .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .tr{height:10px;background:rgba(255,255,255,.05);border-radius:5px;overflow:hidden}
+.hb .tr i{display:block;height:100%;background:var(--a);border-radius:0 4px 4px 0}
+.hb .n{color:var(--mut);font-size:12px;min-width:56px;text-align:left}
+.empty{color:var(--mut);font-size:13px;padding:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--mut);font-weight:400;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr.on td:first-child::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-inline-end:6px}
+.tbl{overflow-x:auto}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.07);font-size:12px;margin:1px}
+.tip{position:fixed;pointer-events:none;background:#1c1c24;border:1px solid var(--line);padding:6px 10px;border-radius:9px;font-size:12px;z-index:9;display:none;white-space:nowrap}
+#login{max-width:360px;margin:16vh auto;text-align:center}
+#login img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:56% 30%;border:2px solid var(--a);padding:3px}
+#login input{width:100%;margin:16px 0 10px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:center}
+#login button{width:100%;padding:13px;border-radius:12px;border:0;background:var(--a);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#err{color:var(--a2);font-size:13px;min-height:20px;margin-top:10px}
+.note{color:var(--mut);font-size:12px;margin-top:14px;line-height:1.8}
+</style>
+</head>
+<body>
+<div id="login">
+  <img src="assets/honar.webp" alt="">
+  <h1 style="font-size:20px;margin:14px 0 4px">داشبۆردا سەردانکەران</h1>
+  <div style="color:var(--mut);font-size:13px">honar.graphic</div>
+  <form id="lf"><input id="pw" type="password" placeholder="پاسۆرد" autocomplete="current-password"><button>بچە ژوور</button></form>
+  <div id="err"></div>
+</div>
+
+<div class="wrap" id="dash" hidden>
+  <header>
+    <img src="assets/honar.webp" alt="">
+    <div><h1>داشبۆردا سەردانکەران</h1><small class="lat">honar-graphic.vercel.app</small></div>
+    <span class="live" id="liveNow"><i></i><span></span></span>
+    <div class="sp"></div>
+    <div class="seg" id="range">
+      <button data-r="1">ئەڤرۆ</button><button data-r="7" class="on">٧ ڕۆژ</button><button data-r="30">٣٠ ڕۆژ</button><button data-r="0">هەمی</button>
+    </div>
+    <button class="btn" id="refresh">نوی بکە ↻</button>
+    <button class="btn" id="out">دەرکەفتن</button>
+  </header>
+
+  <div class="grid kpis" id="kpis"></div>
+
+  <div class="card" style="margin-bottom:12px">
+    <h2>سەردان ب ڕۆژان <small id="daysSub"></small></h2>
+    <div class="cols" id="daily"></div>
+    <div class="xax" id="dailyX"></div>
+  </div>
+
+  <div class="grid two">
+    <div class="card"><h2>ژ کیڤە هاتینە <small>سەرچاوە</small></h2><div id="src"></div></div>
+    <div class="card"><h2>وەلات</h2><div id="cc"></div></div>
+    <div class="card"><h2>باژێر</h2><div id="city"></div></div>
+    <div class="card"><h2>ئامێر و براوزەر</h2><div id="dev"></div><div style="height:10px"></div><div id="br"></div></div>
+    <div class="card"><h2>چەند شاشە دیتینە <small>ژ ٧ شاشەیان</small></h2><div id="reach"></div></div>
+    <div class="card"><h2>کلیک ل سەر لینکان</h2><div id="clicks"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>هەمی سەردان <small id="tblSub"></small></h2>
+    <div class="tbl"><table>
+      <thead><tr><th>دەم</th><th>سەرچاوە</th><th>جهـ</th><th>ئامێر</th><th>چەند مایە</th><th>شاشە</th><th>کلیک</th><th>جۆر</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="note">ئەڤ داتایە بێ ناڤ و بێ IP یە: ب تنێ وەلات، باژێر، ئامێر و دەم. «چەند مایە» ئەو دەمە یێ وێبسایت ل بەر چاڤێن وان ڤەکری. خالا کەسک = نوکە ل سەر وێبسایتێ نە.</div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const SCREENS = ['سۆشیال', 'دەربارە', 'پرۆگرام', 'باشترین کار', 'براند', 'کۆرسێن VIP', 'کۆمپانی'];
+const CLICK = { instagram: 'ئینستاگرام', whatsapp: 'واتسئاپ', telegram: 'تێلێگرام', tiktok: 'تیکتۆک', reel: 'ریلس', other: 'یێن دی' };
+const DEV = { Mobile: 'مۆبایل', Desktop: 'کۆمپیوتەر', Tablet: 'تابلێت' };
+const region = new Intl.DisplayNames(['ckb', 'ar', 'en'], { type: 'region' });
+const ccName = (c) => { if (!c) return 'نەدیار'; try { return region.of(c) || c; } catch { return c; } };
+const flag = (c) => c && c.length === 2 ? String.fromCodePoint(...[...c.toUpperCase()].map((x) => 127397 + x.charCodeAt(0))) : '🌐';
+const fmtDur = (s) => { s = +s || 0; const m = Math.floor(s / 60), r = s % 60; return m ? `${m}:${String(r).padStart(2, '0')} خ` : `${r} چ`; };
+const fmtTime = (t) => new Date(+t).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let key = localStorage.getItem('hg-dash') || '', data = [], now = Date.now(), range = 7;
+
+async function load() {
+  const r = await fetch('/api/stats', { headers: { 'x-dash-key': key }, cache: 'no-store' });
+  if (r.status === 401) { localStorage.removeItem('hg-dash'); showLogin('پاسۆرد خەلەتە'); return false; }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { showLogin(j.error === 'database not connected' ? 'داتابەیس هێشتا گرێنەدایە' : 'خەلەتیەک چێبوو'); return false; }
+  data = j.sessions || []; now = j.now || Date.now();
+  $('#login').hidden = true; $('#dash').hidden = false; render(); return true;
+}
+function showLogin(msg) { $('#dash').hidden = true; $('#login').hidden = false; $('#err').textContent = msg || ''; }
+$('#lf').onsubmit = async (e) => { e.preventDefault(); key = $('#pw').value.trim(); if (!key) return; if (await load()) localStorage.setItem('hg-dash', key); };
+$('#out').onclick = () => { localStorage.removeItem('hg-dash'); key = ''; showLogin(''); };
+$('#refresh').onclick = load;
+$('#range').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; range = +b.dataset.r; [...$('#range').children].forEach((x) => x.classList.toggle('on', x === b)); render(); };
+
+function count(list, f) { const m = new Map(); list.forEach((s) => { const k = f(s); if (k == null) return; m.set(k, (m.get(k) || 0) + 1); }); return [...m].sort((a, b) => b[1] - a[1]); }
+function bars(el, entries, total, label = (k) => esc(k), max = 8) {
+  if (!entries.length) { el.innerHTML = '<div class="empty">هێشتا چ داتا نینە</div>'; return; }
+  let list = entries.slice(0, max);
+  if (entries.length > max) list.push(['یێن دی', entries.slice(max).reduce((a, b) => a + b[1], 0)]);
+  const top = Math.max(...list.map((x) => x[1]));
+  el.innerHTML = list.map(([k, v]) => `<div class="hb" data-tip="${esc(typeof k === 'string' ? k : '')}: ${v}"><span class="t">${k === 'یێن دی' ? k : label(k)}</span><span class="tr"><i style="width:${(v / top) * 100}%"></i></span><span class="n lat">${v} · ${Math.round((v / total) * 100)}%</span></div>`).join('');
+}
+
+function render() {
+  const from = range === 0 ? 0 : range === 1 ? new Date(new Date(now).toDateString()).getTime() : now - range * 864e5;
+  const S = data.filter((s) => +s.t0 >= from);
+  const online = data.filter((s) => now - +s.last < 40000).length;
+  $('#liveNow span').textContent = `${online} کەس نوکە ل سەر وێبسایتێ`;
+  const uniq = new Set(S.map((s) => s.vid)).size;
+  const durs = S.map((s) => +s.dur || 0);
+  const avg = durs.length ? Math.round(durs.reduce((a, b) => a + b, 0) / durs.length) : 0;
+  const totalClicks = S.reduce((a, s) => a + Object.keys(s).filter((k) => k.startsWith('c_')).reduce((x, k) => x + (+s[k] || 0), 0), 0);
+  const wa = S.reduce((a, s) => a + (+s.c_whatsapp || 0), 0);
+  const allSeen = S.filter((s) => (s.sl || '').split(',').length >= 7).length;
+  const kpi = (label, val, sub) => `<div class="card kpi"><span>${label}</span><b class="lat">${val}</b><em>${sub || ''}</em></div>`;
+  $('#kpis').innerHTML =
+    kpi('سەردان', S.length, 'هەر جارەکا ڤەکرنێ') +
+    kpi('کەسێن جودا', uniq, `${S.filter((s) => s.new === '1').length} جارا ئێکێ هاتین`) +
+    kpi('ناڤنجیا دەمی', fmtDur(avg), 'هەر سەردانەک') +
+    kpi('هەمی شاشە دیتین', allSeen, S.length ? Math.round((allSeen / S.length) * 100) + '% ژ سەردانان' : '') +
+    kpi('کلیک ل سەر لینکان', totalClicks, `${wa} بۆ واتسئاپێ`);
+
+  // daily columns
+  const days = range === 1 ? 1 : range === 0 ? Math.min(90, Math.max(7, Math.ceil((now - Math.min(...data.map((s) => +s.t0), now)) / 864e5) + 1)) : range;
+  const start = new Date(new Date(now).toDateString()).getTime() - (days - 1) * 864e5;
+  const per = Array.from({ length: days }, (_, i) => ({ t: start + i * 864e5, n: 0 }));
+  S.forEach((s) => { const i = Math.floor((+s.t0 - start) / 864e5); if (per[i]) per[i].n++; });
+  const top = Math.max(1, ...per.map((d) => d.n));
+  $('#daily').innerHTML = per.map((d) => `<div data-tip="${new Date(d.t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}: ${d.n} سەردان"><i style="height:${(d.n / top) * 100}%"></i></div>`).join('');
+  const lab = (t) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  $('#dailyX').innerHTML = `<span>${lab(per[0].t)}</span><span>${lab(per[per.length - 1].t)}</span>`;
+  $('#daysSub').textContent = `بلندترین: ${top}`;
+
+  const T = S.length || 1;
+  bars($('#src'), count(S, (s) => s.src || 'Direct'), T, (k) => esc(k === 'Direct' ? 'ڕاستەوخۆ (لینک / بایۆ)' : k));
+  bars($('#cc'), count(S, (s) => s.cc || ''), T, (k) => `${flag(k)} ${esc(ccName(k))}`);
+  bars($('#city'), count(S, (s) => s.city ? `${s.city}${s.cc ? ' · ' + s.cc : ''}` : null), T);
+  bars($('#dev'), count(S, (s) => s.dev), T, (k) => esc(DEV[k] || k), 4);
+  bars($('#br'), count(S, (s) => `${s.os} · ${s.br}`), T, (k) => `<span class="lat">${esc(k)}</span>`, 5);
+  const reach = SCREENS.map((n, i) => [`${i + 1}. ${n}`, S.filter((s) => (s.sl || '').split(',').includes(String(i + 1))).length]);
+  const rt = Math.max(1, ...reach.map((r) => r[1]));
+  $('#reach').innerHTML = S.length ? reach.map(([k, v]) => `<div class="hb" data-tip="${esc(k)}: ${v}"><span class="t">${esc(k)}</span><span class="tr"><i style="width:${(v / rt) * 100}%"></i></span><span class="n lat">${v} · ${Math.round((v / T) * 100)}%</span></div>`).join('') : '<div class="empty">هێشتا چ داتا نینە</div>';
+  const cl = Object.keys(CLICK).map((k) => [k, S.reduce((a, s) => a + (+s['c_' + k] || 0), 0)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]);
+  bars($('#clicks'), cl, Math.max(1, cl.reduce((a, b) => a + b[1], 0)), (k) => esc(CLICK[k] || k));
+
+  $('#tblSub').textContent = `${S.length} سەردان`;
+  $('#rows').innerHTML = S.slice(0, 300).map((s) => {
+    const clicks = Object.keys(s).filter((k) => k.startsWith('c_')).map((k) => `<span class="pill">${esc(CLICK[k.slice(2)] || k.slice(2))} ×${esc(s[k])}</span>`).join('') || '—';
+    const n = (s.sl || '').split(',').filter(Boolean).length;
+    return `<tr class="${now - +s.last < 40000 ? 'on' : ''}"><td class="lat">${fmtTime(s.t0)}</td><td>${esc(s.src === 'Direct' ? 'ڕاستەوخۆ' : s.src)}</td>
+      <td>${flag(s.cc)} ${esc(s.city || ccName(s.cc))}</td><td>${esc(DEV[s.dev] || s.dev)} · <span class="lat" style="color:var(--mut)">${esc(s.os)}</span></td>
+      <td class="lat">${fmtDur(s.dur)}</td><td class="lat">${n} / 7</td><td>${clicks}</td><td>${s.new === '1' ? 'نوی' : '<span style="color:var(--mut)">دووبارە</span>'}</td></tr>`;
+  }).join('') || '<tr><td colspan="8" class="empty">هێشتا چ سەردان نینن</td></tr>';
+}
+
+// hover tooltip
+const tip = $('#tip');
+document.addEventListener('mousemove', (e) => { const t = e.target.closest('[data-tip]'); if (!t) { tip.style.display = 'none'; return; } tip.textContent = t.dataset.tip; tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+
+if (key) load(); else showLogin('');
+setInterval(() => { if (key && !document.hidden && !$('#dash').hidden) load(); }, 30000);
+</script>
+</body>
+</html>

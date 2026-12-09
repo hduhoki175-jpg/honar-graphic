@@ -118,6 +118,7 @@ function show(i) {
   countEl.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
   fills.forEach((f, k) => { f.style.width = k < cur ? '100%' : '0'; });
   s.scrollTop = 0;
+  if (window.hgSeen) hgSeen(cur);
   nextBtn.querySelector('span').textContent = T[lang][cur === slides.length - 1 ? 'restart' : 'next'];
 }
 const go = (d) => show(cur + d);
@@ -295,6 +296,41 @@ function fit() {
   if (wide !== app.classList.contains('wide')) { app.classList.toggle('wide', wide); if (typeof lang !== 'undefined') renderCards(); }
 }
 addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit); fit();
+
+/* ---------------- visit analytics (anonymous: no IP, no names) ---------------- */
+(function () {
+  const API = 'https://honar-graphic.vercel.app/api/track';
+  if (/^(localhost|127\.)/.test(location.hostname) || navigator.webdriver) return;
+  const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  let vid = localStorage.getItem('hg-vid'); const isNew = !vid;
+  if (!vid) { vid = rid(); localStorage.setItem('hg-vid', vid); }
+  const sid = rid(), seen = new Set(), q = new URLSearchParams(location.search);
+  let active = 0, mark = document.hidden ? 0 : Date.now();
+  const dur = () => Math.round((active + (mark ? Date.now() - mark : 0)) / 1000);
+  const send = (d, beacon) => {
+    const body = JSON.stringify(Object.assign({ sid, vid }, d));
+    if (beacon && navigator.sendBeacon) navigator.sendBeacon(API, body);
+    else fetch(API, { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+  };
+  const state = () => ({ dur: dur(), sl: [...seen].sort((a, b) => a - b).join(','), lang });
+  window.hgSeen = (i) => seen.add(i + 1);
+  seen.add(cur + 1);
+  send({ e: 'start', isNew, ref: document.referrer, utm: q.get('utm_source') || q.get('ref') || '',
+    ua: navigator.userAgent, w: screen.width, h: screen.height, tl: navigator.language, host: location.hostname });
+  setInterval(() => { if (!document.hidden) send(Object.assign({ e: 'ping' }, state())); }, 15000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (mark) { active += Date.now() - mark; mark = 0; } send(Object.assign({ e: 'ping' }, state()), true); }
+    else mark = Date.now();
+  });
+  addEventListener('pagehide', () => send(Object.assign({ e: 'ping' }, state()), true));
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[href]'); if (!a) return;
+    const h = a.href;
+    const name = /instagram\.com\/reel|\/reels/.test(h) ? 'reel' : /instagram/.test(h) ? 'instagram' : /tiktok/.test(h) ? 'tiktok'
+      : /wa\.me|whatsapp/.test(h) ? 'whatsapp' : /t\.me|telegram/.test(h) ? 'telegram' : 'other';
+    send(Object.assign({ e: 'click', name }, state()), true);
+  });
+})();
 
 /* ---------------- start ---------------- */
 setLang(lang);
