@@ -13,7 +13,11 @@ module.exports = async (req, res) => {
     catch (e) { return res.status(503).json({ error: e.message }); }
   }
   try {
-    const ids = (await pipe([['ZREVRANGE', 'sessions', 0, 2999]]))[0] || [];
+    // ?since=<ms> → only visits updated after that time (cheap auto-refresh); otherwise latest 3000
+    const since = parseInt((req.query && req.query.since) || '0', 10);
+    const ids = since
+      ? ((await pipe([['ZREMRANGEBYSCORE', 'active', '-inf', Date.now() - 3 * 864e5], ['ZRANGEBYSCORE', 'active', since, '+inf']]))[1] || [])
+      : ((await pipe([['ZREVRANGE', 'sessions', 0, 2999]]))[0] || []);
     const out = [];
     for (let i = 0; i < ids.length; i += 500) {
       const rows = await pipe(ids.slice(i, i + 500).map((id) => ['HGETALL', 's:' + id]));

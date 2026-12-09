@@ -46,11 +46,11 @@ module.exports = async (req, res) => {
       'dev', dv.type, 'os', dv.os, 'br', dv.br, 'scr', clean(d.w, 6) + 'x' + clean(d.h, 6), 'tl', clean(d.tl, 20), 'host', clean(d.host, 60)]);
     cmds.push(['EXPIRE', key, TTL]);
     cmds.push(['ZADD', 'sessions', now, d.sid]);
+    cmds.push(['ZADD', 'active', now, d.sid]);
   } else if (d.e === 'ping' || d.e === 'click') {
-    const ex = await pipe([['EXISTS', key]]);
-    if (!ex[0]) return res.status(204).end();
     const dur = Math.max(0, Math.min(6 * 3600, parseInt(d.dur, 10) || 0));
     cmds.push(['HSET', key, 'last', now, 'dur', dur, 'sl', clean(d.sl, 40), 'lang', clean(d.lang, 4)]);
+    cmds.push(['ZADD', 'active', now, d.sid]);
     if (d.e === 'click') cmds.push(['HINCRBY', key, 'c_' + clean(d.name, 12).replace(/[^a-z]/g, ''), 1]);
   } else return res.status(400).end();
   try { await pipe(cmds); res.status(204).end(); }
