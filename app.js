@@ -319,12 +319,25 @@ document.getElementById('askYes').addEventListener('click', () => {
 });
 document.getElementById('askNo').addEventListener('click', () => { closeAsk(); showToast(T[lang].holdHint); });
 ask.addEventListener('click', (e) => { if (e.target === ask) closeAsk(); });
-function stopHold() { clearTimeout(holdT); if (holdVid) { holdVid.pause(); holdVid.closest('.wcard').classList.remove('playing'); holdVid = null; } }
+const zoom = document.getElementById('zoom'), zv = zoom.querySelector('video');
+function stopHold() {
+  clearTimeout(holdT);
+  if (!holdVid) return;
+  zv.pause(); holdVid.currentTime = zv.currentTime;
+  holdVid.closest('.wcard').classList.remove('playing'); zoom.classList.remove('on');
+  holdVid = null; askOpen = false;
+}
 app.addEventListener('pointerdown', (e) => {
   const card = e.target.closest('.wcard'); if (!card) return;
   wasHold = false; hx = e.clientX; hy = e.clientY;
   const v = card.querySelector('video'); if (!v) return;
-  holdT = setTimeout(() => { wasHold = true; holdVid = v; card.classList.add('playing'); v.play().catch(() => {}); }, 220);
+  holdT = setTimeout(() => {
+    wasHold = true; holdVid = v; askOpen = true; card.classList.add('playing');
+    const src = v.getAttribute('src').split('#')[0];
+    if (zv.getAttribute('src') !== src) zv.src = src;
+    zv.currentTime = v.currentTime > 0.2 ? v.currentTime : 0;
+    zoom.classList.add('on'); zv.play().catch(() => {});
+  }, 220);
 });
 app.addEventListener('pointermove', (e) => { if (Math.abs(e.clientX - hx) > 10 || Math.abs(e.clientY - hy) > 10) { if (!holdVid) clearTimeout(holdT); } });
 ['pointerup', 'pointercancel'].forEach((ev) => addEventListener(ev, stopHold));
