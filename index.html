@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=1796850033">
+<link rel="stylesheet" href="style.css?v=1796852753">
 </head>
 <body>
 <main class="app" id="app">
@@ -99,10 +99,10 @@
       <div class="app-t gl up d1"><div class="ic" style="background:#330000;color:#FF9A00">Ai</div><div><b>Illustrator</b><span data-i="c_ai"></span></div></div>
       <div class="app-t gl up d2"><div class="ic" style="background:#00005B;color:#9999FF">Pr</div><div><b>Premiere Pro</b><span data-i="c_pr"></span></div></div>
       <div class="app-t gl up d2"><div class="ic" style="background:#00005B;color:#D291FF">Ae</div><div><b>After Effects</b><span data-i="c_ae"></span></div></div>
-      <div class="app-t gl up d3"><div class="ic" style="background:#1C1C1C;color:#FFB347">DR</div><div><b>DaVinci Resolve</b><span data-i="c_dr"></span></div></div>
+      <div class="app-t gl up d3"><div class="ic ic-img" style="border:0;overflow:hidden;background:radial-gradient(circle at 50% 28%,#ff8a3d 0 22%,transparent 23%),radial-gradient(circle at 30% 66%,#2fd3b5 0 22%,transparent 23%),radial-gradient(circle at 70% 66%,#4d7cff 0 22%,transparent 23%),#233a51"><img src="assets/icons/davinci.svg" alt="" style="width:52px;height:52px"></div><div><b>DaVinci Resolve</b><span data-i="c_dr"></span></div></div>
       <div class="app-t gl up d3"><div class="ic" style="background:#F5F5F0;color:#000;border-color:#F5F5F0">VN</div><div><b>VN</b><span data-i="c_vn"></span></div></div>
-      <div class="app-t gl up d4"><div class="ic" style="background:#000;color:#F5F5F0">CC</div><div><b>CapCut</b><span data-i="c_cc"></span></div></div>
-      <div class="app-t gl up d4"><div class="ic" style="background:#2A0A2E;color:#FF4FD8">PA</div><div><b>PicsArt</b><span data-i="c_pa"></span></div></div>
+      <div class="app-t gl up d4"><div class="ic ic-img" style="background:#000;border-color:#3a3a3a"><img src="assets/icons/capcut.svg" alt="" style="width:30px;height:30px"></div><div><b>CapCut</b><span data-i="c_cc"></span></div></div>
+      <div class="app-t gl up d4"><div class="ic ic-img" style="background:linear-gradient(135deg,#C209C1,#FF4FD8 60%,#FFA14F);border:0"><img src="assets/icons/picsart.svg" alt="" style="width:28px;height:28px"></div><div><b>PicsArt</b><span data-i="c_pa"></span></div></div>
     </div>
     <p class="muted up d5" style="margin:0;font-size:12px;line-height:1.7" data-i="toolsNote"></p>
   </section>
@@ -145,10 +145,11 @@
     <span class="lbl up" data-i="bizLbl"></span>
     <h1 class="up d1" data-ih="bizTitle"></h1>
     <p class="bio up d2" data-i="bizText"></p>
-    <div class="svc up d3"><div class="gl" data-i="b1"></div><div class="gl" data-i="b2"></div><div class="gl" data-i="b3"></div><div class="gl" data-i="b4"></div></div>
+    <div class="svc up d3"><a class="gl wa-s" data-wa="b1" target="_blank" rel="noopener"><img src="assets/icons/whatsapp.svg" alt=""><span data-i="b1"></span></a><a class="gl wa-s" data-wa="b2" target="_blank" rel="noopener"><img src="assets/icons/whatsapp.svg" alt=""><span data-i="b2"></span></a><a class="gl wa-s" data-wa="b3" target="_blank" rel="noopener"><img src="assets/icons/whatsapp.svg" alt=""><span data-i="b3"></span></a><a class="gl wa-s" data-wa="b4" target="_blank" rel="noopener"><img src="assets/icons/whatsapp.svg" alt=""><span data-i="b4"></span></a></div>
+    <p class="muted up d3" style="margin:-6px 0 0;font-size:12px" data-i="waHint"></p>
     <div class="up d4" style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
-      <a class="cta" style="min-height:54px;border-radius:16px;font-size:15px" href="https://wa.me/9647518571775" target="_blank" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span data-i="waBtn"></span></a>
+      <a class="cta wa-main" data-wa="general" style="min-height:54px;border-radius:16px;font-size:15px" target="_blank" rel="noopener">
+        <img src="assets/icons/whatsapp.svg" alt="" style="width:22px;height:22px"><span data-i="waBtn"></span></a>
       <div class="two"><a class="ob gl" href="https://www.instagram.com/honar.designer" target="_blank" rel="noopener" data-i="ig"></a><a class="ob gl" href="https://t.me/+9BPLJjL2HGQwMDky" target="_blank" rel="noopener" data-i="tg"></a></div>
     </div>
   </section>
@@ -168,6 +169,6 @@
   <div class="toast gl" id="toast" role="status"></div>
   <div class="zoom" id="zoom" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture></video></div>
 </main>
-<script src="app.js?v=1796850033"></script>
+<script src="app.js?v=1796852753"></script>
 </body>
 </html>

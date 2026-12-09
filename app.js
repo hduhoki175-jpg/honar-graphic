@@ -46,7 +46,7 @@ const T = {
     vipWhat: 'VIP چ تێدا یە؟', v1: 'وانێن یەک بۆ یەک', v2: 'پرۆژێن ڕاستەقینە', v3: 'پشتگیری ل واتسئاپێ', v4: 'کارکرنا فرێلانسی',
     bizLbl: 'بۆ کۆمپانی و براندان', bizTitle: 'بلا براندێ تە<br>ل سۆشیالێ <span>دیار ببیت</span>',
     bizText: 'ئەز دشێم مارکێتینگا تە بکەم و سۆشیال میدیایا تە ژ سەری هەتا دوماهیێ ب ڕێڤە ببەم.',
-    b1: 'بڕێڤەبرنا سۆشیال میدیایێ', b2: 'ریلس و ناڤەرۆک', b3: 'دیزاینا ڕێکلامان', b4: 'پلانا مارکێتینگێ', waBtn: 'ل سەر واتسئاپێ ئاخڤە',
+    b1: 'بڕێڤەبرنا سۆشیال میدیایێ', b2: 'ریلس و ناڤەرۆک', b3: 'دیزاینا ڕێکلامان', b4: 'پلانا مارکێتینگێ', waBtn: 'نامەیەکێ ل سەر واتسئاپێ بنێرە', waHint: 'کلیک ل سەر کارەکی بکە، نامە ب خۆ ئامادە دبیت', waHi: 'سلاڤ هونەر، من دڤێت دەربارەی «{s}» بۆ براندێ خۆ پتر بزانم.', waGen: 'سلاڤ هونەر، من دڤێت دەربارەی کارکرنا د گەل تە پتر بزانم.',
   },
   en: {
     tag: 'Graphic Designer & Video Editor', name: 'Honar Nizar Hassan', ig: 'Instagram', tt: 'TikTok', wa: 'WhatsApp', tg: 'Telegram',
@@ -69,7 +69,7 @@ const T = {
     vipWhat: 'What’s in VIP?', v1: 'One-to-one lessons', v2: 'Real projects', v3: 'WhatsApp support', v4: 'Freelancing skills',
     bizLbl: 'For companies & brands', bizTitle: 'Let your brand<br><span>stand out</span> on social',
     bizText: 'I can run your marketing and manage your social media from start to finish.',
-    b1: 'Social media management', b2: 'Reels & content', b3: 'Ad design', b4: 'Marketing plan', waBtn: 'Chat on WhatsApp',
+    b1: 'Social media management', b2: 'Reels & content', b3: 'Ad design', b4: 'Marketing plan', waBtn: 'Send a WhatsApp message', waHint: 'Tap a service — the message is written for you', waHi: 'Hi Honar, I’d like to know more about “{s}” for my brand.', waGen: 'Hi Honar, I’d like to know more about working with you.',
   },
   ar: {
     tag: 'مصمم جرافيك ومونتير', name: 'هونر نزار حسن', ig: 'إنستغرام', tt: 'تيك توك', wa: 'واتساب', tg: 'تيليجرام',
@@ -92,7 +92,7 @@ const T = {
     vipWhat: 'ماذا يتضمن VIP؟', v1: 'دروس فردية', v2: 'مشاريع حقيقية', v3: 'دعم عبر واتساب', v4: 'مهارات العمل الحر',
     bizLbl: 'للشركات والعلامات التجارية', bizTitle: 'اجعل علامتك<br><span>تتألق</span> على السوشيال',
     bizText: 'أستطيع إدارة التسويق وحسابات التواصل الاجتماعي لعلامتك من البداية حتى النهاية.',
-    b1: 'إدارة السوشيال ميديا', b2: 'ريلز ومحتوى', b3: 'تصميم الإعلانات', b4: 'خطة تسويقية', waBtn: 'تواصل عبر واتساب',
+    b1: 'إدارة السوشيال ميديا', b2: 'ريلز ومحتوى', b3: 'تصميم الإعلانات', b4: 'خطة تسويقية', waBtn: 'أرسل رسالة واتساب', waHint: 'اضغط على خدمة وستُكتب الرسالة تلقائياً', waHi: 'مرحباً هونر، أود معرفة المزيد عن «{s}» لعلامتي التجارية.', waGen: 'مرحباً هونر، أود معرفة المزيد عن العمل معك.',
   },
 };
 
@@ -103,7 +103,7 @@ const barsEl = document.getElementById('bars');
 const bgl = document.getElementById('bgl');
 const countEl = document.getElementById('count');
 const nextBtn = document.getElementById('next');
-const DEFAULT_DUR = 7000;
+const DEFAULT_DUR = 10000; // 10 seconds per screen
 let cur = 0, elapsed = 0, held = false, askOpen = false, last = performance.now();
 let lang = localStorage.getItem('hg-lang') || 'ku';
 
@@ -121,9 +121,18 @@ function show(i) {
   fills.forEach((f, k) => { f.style.width = k < cur ? '100%' : '0'; });
   s.scrollTop = 0;
   if (window.hgSeen) hgSeen(cur);
+  moveGlow();
   nextBtn.querySelector('span').textContent = T[lang][cur === slides.length - 1 ? 'restart' : 'next'];
 }
 const go = (d) => show(cur + d);
+/* background light slowly wanders to a new place */
+const glowEl = document.querySelector('.glow');
+function moveGlow() {
+  if (!glowEl) return;
+  glowEl.style.setProperty('--gx', (12 + Math.random() * 76).toFixed(1) + '%');
+  glowEl.style.setProperty('--gy', (10 + Math.random() * 70).toFixed(1) + '%');
+}
+setInterval(moveGlow, 7000);
 
 function tick(now) {
   const dt = now - last; last = now;
@@ -162,6 +171,13 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------------- language ---------------- */
+const WA = 'https://wa.me/9647518571775?text=';
+function setWa() {
+  document.querySelectorAll('[data-wa]').forEach((a) => {
+    const k = a.dataset.wa, msg = k === 'general' ? T[lang].waGen : T[lang].waHi.replace('{s}', T[lang][k]);
+    a.href = WA + encodeURIComponent(msg);
+  });
+}
 function setLang(l) {
   lang = T[l] ? l : 'ku'; localStorage.setItem('hg-lang', lang);
   const h = document.documentElement;
@@ -170,7 +186,7 @@ function setLang(l) {
   document.querySelectorAll('[data-ih]').forEach((el) => { el.innerHTML = T[lang][el.dataset.ih] ?? ''; });
   document.querySelectorAll('[data-ia]').forEach((el) => el.setAttribute('aria-label', T[lang][el.dataset.ia]));
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  renderCards();
+  renderCards(); setWa();
   nextBtn.querySelector('span').textContent = T[lang][cur === slides.length - 1 ? 'restart' : 'next'];
 }
 document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -324,21 +340,17 @@ document.getElementById('askNo').addEventListener('click', () => { closeAsk(); s
 ask.addEventListener('click', (e) => { if (e.target === ask) closeAsk(); });
 const zoom = document.getElementById('zoom'), zv = zoom.querySelector('video');
 let soundOk = false, musicWas = false;
-// iPhone only lets a video play with sound after a tap: unlock the big player on the first tap (silent)
-function silentWav() {
-  const n = 800, b = new ArrayBuffer(44 + n), v = new DataView(b), s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
-  s(0, 'RIFF'); v.setUint32(4, 36 + n, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); s(36, 'data'); v.setUint32(40, n, true);
-  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
-  return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
-}
+// iPhone/Android only allow a video with sound after a tap: every tap "unlocks" the big player until it has played with sound
 function unlockSound() {
-  if (soundOk || holdVid) return;
-  zv.muted = false; zv.src = silentWav();
-  const wav = zv.src;
-  zv.play().then(() => { if (zv.src === wav) zv.pause(); soundOk = true; }).catch(() => {});
+  if (soundOk || (holdVid && !zv.paused)) return;
+  const first = document.querySelector('.wcard video');
+  if (!zv.getAttribute('src') && first) zv.src = first.getAttribute('src').split('#')[0];
+  if (!zv.getAttribute('src')) return;
+  zv.muted = false;
+  const p = zv.play(); zv.pause(); // called inside the tap → iPhone/Android now allow sound for this player
+  if (p && p.catch) p.catch(() => {});
 }
-addEventListener('pointerup', unlockSound, true); addEventListener('touchend', unlockSound, true);
+['pointerup', 'touchend', 'click', 'keydown'].forEach((ev) => addEventListener(ev, unlockSound, true));
 function stopHold() {
   clearTimeout(holdT);
   if (!holdVid) return;
@@ -358,7 +370,7 @@ app.addEventListener('pointerdown', (e) => {
     if (zv.getAttribute('src') !== src) zv.src = src;
     zv.currentTime = 0; zv.muted = false;
     zoom.classList.add('on');
-    zv.play().catch(() => { zv.muted = true; zv.play().catch(() => {}); });
+    zv.play().then(() => { soundOk = true; }).catch(() => { zv.muted = true; zv.play().catch(() => {}); });
   }, 220);
 });
 app.addEventListener('pointermove', (e) => { if (Math.abs(e.clientX - hx) > 10 || Math.abs(e.clientY - hy) > 10) { if (!holdVid) clearTimeout(holdT); } });

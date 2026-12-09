@@ -16,7 +16,9 @@ img{display:block}
 
 /* background layer */
 .bgl{position:absolute;left:-60px;bottom:70px;width:330px;opacity:.1;transition:opacity .4s;mix-blend-mode:screen;pointer-events:none;animation:drift 9s ease-in-out infinite}
-.glow{position:absolute;top:150px;right:-90px;width:250px;height:250px;border-radius:50%;background:var(--a);filter:blur(80px);opacity:.35;pointer-events:none;transition:background .6s}
+.glow{position:absolute;left:var(--gx,78%);top:var(--gy,24%);width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:var(--a);filter:blur(80px);opacity:.35;pointer-events:none;transition:background .6s,left 6.5s ease-in-out,top 6.5s ease-in-out;animation:glowDrift 11s ease-in-out infinite alternate}
+@keyframes glowDrift{0%{translate:0 0;scale:1}50%{translate:30px -24px;scale:1.15}100%{translate:-26px 20px;scale:.92}}
+@media (prefers-reduced-motion:reduce){.glow{animation:none;transition:background .6s}}
 
 /* chrome */
 .bars{position:absolute;top:12px;left:max(12px,var(--px,12px));right:max(12px,var(--px,12px));display:flex;gap:4px;z-index:20}
@@ -180,3 +182,10 @@ img{display:block}
 /* no text selection / callouts anywhere in the story (stops iPhone long-press menus) */
 .app{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .wcard{cursor:pointer;outline:none}
+
+/* WhatsApp service buttons */
+.svc a.wa-s{display:flex;align-items:center;gap:8px;border-radius:14px;padding:11px 12px;font-size:13px;font-weight:700;color:#fff;cursor:pointer}
+.svc a.wa-s img{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:#25D366;box-sizing:content-box}
+.svc a.wa-s:active{transform:scale(.97)}
+.cta.wa-main{background:#25D366;color:#fff}
+.ic-img img{display:block}
