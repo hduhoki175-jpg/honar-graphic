@@ -1,4 +1,7 @@
 .vercel
 .DS_Store
-videos/*
-!videos/web/
+.git
+videos/*.mp4
+videos/*.MP4
+videos/*.mov
+videos/*.MOV
