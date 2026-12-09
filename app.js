@@ -282,7 +282,7 @@ gtr.addEventListener('click', () => {
 
 /* ---------------- fit stage to screen ---------------- */
 function fit() {
-  const vv = window.visualViewport, w = vv ? vv.width : innerWidth, h = vv ? vv.height : innerHeight;
+  const w = document.documentElement.clientWidth || innerWidth, h = innerHeight;
   // fill the whole screen (phone or laptop); content is designed for 390x844 and scaled to fit
   const s = w < 600 ? Math.min(w / 390, h / 844) : Math.min(w / 390, h / 844, 1.15);
   const W = w / s;
