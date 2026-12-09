@@ -7,19 +7,20 @@
    brand: the company name shown in the question
    ========================================================= */
 const BEST_WORK = [
-  { video: 'videos/web/jwan.mp4', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', title: { ku: 'کارێ ١', en: 'Work 1', ar: 'العمل ١' } },
-  { video: '', link: '', brand: '', title: { ku: 'کارێ ٢', en: 'Work 2', ar: 'العمل ٢' } },
-  { video: '', link: '', brand: '', title: { ku: 'کارێ ٣', en: 'Work 3', ar: 'العمل ٣' } },
-  { video: '', link: '', brand: '', title: { ku: 'کارێ ٤', en: 'Work 4', ar: 'العمل ٤' } },
-  { video: '', link: '', brand: '', title: { ku: 'کارێ ٥', en: 'Work 5', ar: 'العمل ٥' } },
+  { video: 'videos/web/jwan.mp4', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', title: { ku: 'م. ژوان', en: 'Ms. Jwan', ar: 'م. جوان' } },
+  { video: 'videos/web/ehsan.mp4', link: 'https://www.instagram.com/reel/DeClSBmM2Af/', brand: 'Mr. Ehsan', title: { ku: 'م. ئیحسان', en: 'Mr. Ehsan', ar: 'م. إحسان' } },
+  { video: 'videos/web/bekas.mp4', link: 'https://www.instagram.com/reel/DgVUWXItkp8/', brand: 'Mr. Bekas', title: { ku: 'م. بێکەس', en: 'Mr. Bekas', ar: 'م. بيكس' } },
+  { video: 'videos/web/amed.mp4', link: 'https://www.instagram.com/reel/Dgfnd0BzE_v/', brand: 'Mr. Amed', title: { ku: 'م. ئامەد', en: 'Mr. Amed', ar: 'م. آمد' } },
+  // link comes tomorrow — until then a tap does nothing, press & hold still plays
+  { video: 'videos/web/rebar.mp4', link: '', brand: 'Mr. Rebar', title: { ku: 'م. ڕێبەر', en: 'Mr. Rebar', ar: 'م. ريبر' } },
 ];
 const IG_REELS = 'https://www.instagram.com/honar.designer/reels/';
 const BRAND_REELS = [
-  { video: 'videos/web/jwan.mp4', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
-  { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
-  { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
-  { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
-  { video: '', link: IG_REELS, brand: '', type: 'edit' }, { video: '', link: IG_REELS, brand: '', type: 'design' },
+  // same 5 best videos first, then empty slots for more brand work
+  ...BEST_WORK.map((w, i) => ({ video: w.video, link: w.link, brand: w.brand, type: 'edit' })),
+  { video: '', link: IG_REELS, brand: '', type: 'design' }, { video: '', link: IG_REELS, brand: '', type: 'edit' },
+  { video: '', link: IG_REELS, brand: '', type: 'design' }, { video: '', link: IG_REELS, brand: '', type: 'edit' },
+  { video: '', link: IG_REELS, brand: '', type: 'design' },
 ];
 
 /* ---------------- translations ---------------- */
