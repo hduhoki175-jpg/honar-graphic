@@ -104,7 +104,7 @@ img{display:block}
 .wcard{flex:none;position:relative;display:block;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#0B0C14;transition:transform .25s}
 @media (hover:hover){.wcard:hover{transform:scale(1.02)}}
 .wcard.big{width:205px;aspect-ratio:9/16}
-.wcard.reel{width:130px;aspect-ratio:9/16;border-radius:16px}
+.wcard.reel{width:118px;aspect-ratio:9/16;border-radius:16px}
 .wcard video,.wcard .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mut);font-size:12px}
 .ph img{width:60%;opacity:.25;mix-blend-mode:screen}
