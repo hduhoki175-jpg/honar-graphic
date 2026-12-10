@@ -15,7 +15,14 @@ img{display:block}
 .gld{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.14)}
 
 /* background layer */
-.bgl{position:absolute;left:-60px;bottom:70px;width:330px;opacity:.1;transition:opacity .4s;mix-blend-mode:screen;pointer-events:none;animation:drift 9s ease-in-out infinite}
+.bgl{position:absolute;left:50%;top:52%;width:290px;margin:-138px 0 0 -145px;opacity:.13;transition:opacity .4s;mix-blend-mode:screen;pointer-events:none;animation:logoFloat 16s ease-in-out infinite}
+@keyframes logoFloat{
+  0%,100%{transform:translate(0,0) rotate(0) scale(1)}
+  20%{transform:translate(-32px,-46px) rotate(-6deg) scale(1.05)}
+  40%{transform:translate(30px,-18px) rotate(5deg) scale(.96)}
+  60%{transform:translate(22px,48px) rotate(-3deg) scale(1.06)}
+  80%{transform:translate(-28px,26px) rotate(6deg) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.bgl{animation:none}}
 .glow{position:absolute;left:var(--gx,78%);top:var(--gy,24%);width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:var(--a);filter:blur(80px);opacity:.35;pointer-events:none;transition:background .6s,left 6.5s ease-in-out,top 6.5s ease-in-out;animation:glowDrift 11s ease-in-out infinite alternate}
 @keyframes glowDrift{0%{translate:0 0;scale:1}50%{translate:30px -24px;scale:1.15}100%{translate:-26px 20px;scale:.92}}
 @media (prefers-reduced-motion:reduce){.glow{animation:none;transition:background .6s}}
