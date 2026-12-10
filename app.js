@@ -7,12 +7,12 @@
    brand: the company name shown in the question
    ========================================================= */
 const BEST_WORK = [
-  { video: 'videos/web/jwan.mp4?v=1796896143', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', title: { ku: 'م. جوان', en: 'Ms. Jwan', ar: 'م. جوان' } },
-  { video: 'videos/web/ehsan.mp4?v=1796896143', link: 'https://www.instagram.com/reel/DeClSBmM2Af/', brand: 'Mr. Ehsan', title: { ku: 'م. ئیحسان', en: 'Mr. Ehsan', ar: 'م. إحسان' } },
-  { video: 'videos/web/bekas.mp4?v=1796896143', link: 'https://www.instagram.com/reel/DgVUWXItkp8/', brand: 'Mr. Bekas', title: { ku: 'م. بێکەس', en: 'Mr. Bekas', ar: 'م. بيكس' } },
-  { video: 'videos/web/amed.mp4?v=1796896143', link: 'https://www.instagram.com/reel/Dgfnd0BzE_v/', brand: 'Mr. Amed', title: { ku: 'م. ئامەد', en: 'Mr. Amed', ar: 'م. آمد' } },
+  { video: 'videos/web/jwan.mp4?v=1796896203', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', title: { ku: 'م. جوان', en: 'Ms. Jwan', ar: 'م. جوان' } },
+  { video: 'videos/web/ehsan.mp4?v=1796896203', link: 'https://www.instagram.com/reel/DeClSBmM2Af/', brand: 'Mr. Ehsan', title: { ku: 'م. ئیحسان', en: 'Mr. Ehsan', ar: 'م. إحسان' } },
+  { video: 'videos/web/bekas.mp4?v=1796896203', link: 'https://www.instagram.com/reel/DgVUWXItkp8/', brand: 'Mr. Bekas', title: { ku: 'م. بێکەس', en: 'Mr. Bekas', ar: 'م. بيكس' } },
+  { video: 'videos/web/amed.mp4?v=1796896203', link: 'https://www.instagram.com/reel/Dgfnd0BzE_v/', brand: 'Mr. Amed', title: { ku: 'م. ئامەد', en: 'Mr. Amed', ar: 'م. آمد' } },
   // link comes tomorrow — until then a tap does nothing, press & hold still plays
-  { video: 'videos/web/rebar.mp4?v=1796896143', link: '', brand: 'Mr. Rebar', title: { ku: 'م. ڕێبەر', en: 'Mr. Rebar', ar: 'م. ريبر' } },
+  { video: 'videos/web/rebar.mp4?v=1796896203', link: '', brand: 'Mr. Rebar', title: { ku: 'م. ڕێبەر', en: 'Mr. Rebar', ar: 'م. ريبر' } },
 ];
 const IG_REELS = 'https://www.instagram.com/honar.designer/reels/';
 const BRAND_REELS = [
@@ -365,7 +365,7 @@ function stopHold() {
   clearTimeout(holdT);
   if (!holdVid) return;
   zv.pause();
-  if (holdVid.closest('.reel')) { holdVid.currentTime = zv.currentTime; holdVid.muted = true; holdVid.play().catch(() => {}); } // sound off, video keeps playing
+  if (holdVid.closest('.reel')) { if (zv.currentTime > 0.3 && !zv.seeking) holdVid.currentTime = zv.currentTime; holdVid.muted = true; holdVid.play().catch(() => {}); } // sound off, video keeps playing
   else holdVid.currentTime = 0.1;
   zv.currentTime = 0;
   holdVid.closest('.wcard').classList.remove('playing'); zoom.classList.remove('on');
@@ -383,7 +383,7 @@ app.addEventListener('pointerdown', (e) => {
     if (zv.getAttribute('src') !== src) zv.src = src;
     const isReel = card.classList.contains('reel'), t0 = isReel ? v.currentTime : 0;
     const seek = () => { if (holdVid === v && Math.abs(zv.currentTime - t0) > 0.4) zv.currentTime = t0; };
-    if (zv.readyState >= 1) zv.currentTime = t0; else zv.addEventListener('loadedmetadata', seek, { once: true });
+    if (zv.readyState >= 1) zv.currentTime = t0; else { zv.addEventListener('loadedmetadata', seek, { once: true }); zv.addEventListener('canplay', seek, { once: true }); }
     zv.muted = false;
     zoom.classList.add('on');
     zv.play().then(() => { soundOk = true; seek(); }).catch(() => { zv.muted = true; zv.play().then(seek).catch(() => {}); });
