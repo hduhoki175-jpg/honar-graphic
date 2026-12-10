@@ -7,12 +7,12 @@
    brand: the company name shown in the question
    ========================================================= */
 const BEST_WORK = [
-  { video: 'videos/web/jwan.mp4', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', title: { ku: 'م. جوان', en: 'Ms. Jwan', ar: 'م. جوان' } },
-  { video: 'videos/web/ehsan.mp4', link: 'https://www.instagram.com/reel/DeClSBmM2Af/', brand: 'Mr. Ehsan', title: { ku: 'م. ئیحسان', en: 'Mr. Ehsan', ar: 'م. إحسان' } },
-  { video: 'videos/web/bekas.mp4', link: 'https://www.instagram.com/reel/DgVUWXItkp8/', brand: 'Mr. Bekas', title: { ku: 'م. بێکەس', en: 'Mr. Bekas', ar: 'م. بيكس' } },
-  { video: 'videos/web/amed.mp4', link: 'https://www.instagram.com/reel/Dgfnd0BzE_v/', brand: 'Mr. Amed', title: { ku: 'م. ئامەد', en: 'Mr. Amed', ar: 'م. آمد' } },
+  { video: 'videos/web/jwan.mp4?v=1796892708', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', title: { ku: 'م. جوان', en: 'Ms. Jwan', ar: 'م. جوان' } },
+  { video: 'videos/web/ehsan.mp4?v=1796892708', link: 'https://www.instagram.com/reel/DeClSBmM2Af/', brand: 'Mr. Ehsan', title: { ku: 'م. ئیحسان', en: 'Mr. Ehsan', ar: 'م. إحسان' } },
+  { video: 'videos/web/bekas.mp4?v=1796892708', link: 'https://www.instagram.com/reel/DgVUWXItkp8/', brand: 'Mr. Bekas', title: { ku: 'م. بێکەس', en: 'Mr. Bekas', ar: 'م. بيكس' } },
+  { video: 'videos/web/amed.mp4?v=1796892708', link: 'https://www.instagram.com/reel/Dgfnd0BzE_v/', brand: 'Mr. Amed', title: { ku: 'م. ئامەد', en: 'Mr. Amed', ar: 'م. آمد' } },
   // link comes tomorrow — until then a tap does nothing, press & hold still plays
-  { video: 'videos/web/rebar.mp4', link: '', brand: 'Mr. Rebar', title: { ku: 'م. ڕێبەر', en: 'Mr. Rebar', ar: 'م. ريبر' } },
+  { video: 'videos/web/rebar.mp4?v=1796892708', link: '', brand: 'Mr. Rebar', title: { ku: 'م. ڕێبەر', en: 'Mr. Rebar', ar: 'م. ريبر' } },
 ];
 const IG_REELS = 'https://www.instagram.com/honar.designer/reels/';
 const BRAND_REELS = [
@@ -26,15 +26,15 @@ const BRAND_REELS = [
 /* ---------------- translations ---------------- */
 const T = {
   ku: {
-    tag: 'دیزاینەر و مۆنتاژکەر', name: 'هونەر نزار حسن', ig: 'ئینستاگرام', tt: 'تیکتۆک', wa: 'واتسئاپ', tg: 'تێلێگرام',
+    tag: 'دیزاینەر و ڤیدیۆ ئیدیتۆر', name: 'هونەر نزار حسن', ig: 'ئینستاگرام', tt: 'تیکتۆک', wa: 'واتس ئاپ', tg: 'تێلیگرام',
     next: 'بۆ پێشڤە', restart: 'دووبارە ژ دەستپێکێ', music: 'مۆزیکا گیتارێ',
-    who: 'ئەز کێمە؟', hello: 'سلاڤ، ئەز<br>هونەر نزار حسن',
+    who: 'ئەز کیمە؟', hello: 'سلاڤ، ئەز<br>هونەر نزار حسن',
     bio: 'دیزاینەرێ گرافیکی، مۆنتاژکەر و ڤیدیۆگرافەرم. ناڤەرۆکێن سۆشیالێ دنڤیسم و دیجیتال مارکێتینگێ بۆ براندان دکەم، دا بگەهنە خەڵکی و سۆشیالا وان زیندی ببیت.',
     years: 'ساڵێن ئەزموونێ', worked: 'کارکرن دگەل براند و جهان', whatIDo: 'چ کار دکەم',
     s1: 'دیزاینا پۆستەران', s2: 'لۆگۆ و براندینگ', s3: 'مۆنتاژا ریلسان', s4: 'مۆشن گرافیک', s5: 'بڕێڤەبرنا سۆشیالێ', s6: 'ڤیدیۆگرافی', s7: 'نڤیسینا ناڤەرۆکێن سۆشیالێ', s8: 'دیجیتال مارکێتینگ', musicLbl: 'مۆزیک',
     ongoing: 'کارێن بەردەوام', freelance: 'فرێلانس',
     toolsLbl: 'ئامرازێن من', toolsTitle: 'ئەو بەرنامێن<br>ئەز کار پێ دکەم',
-    c_ps: 'دیزاین', c_ai: 'لۆگۆ و ڤێکتەر', c_pr: 'مۆنتاژ', c_ae: 'مۆشن گرافیک', c_dr: 'ڕەنگ و مۆنتاژ', c_vn: 'مۆنتاژ ب مۆبایلێ', c_cc: 'ریلس و تیکتۆک', c_pa: 'دیزاین ب مۆبایلێ',
+    c_ps: 'دیزاین', c_ai: 'لۆگۆ و ڤێکتەر', c_pr: 'مۆنتاژ', c_ae: 'مۆشن گرافیک', c_dr: 'ڕەنگ و مۆنتاژ', c_vn: 'مۆنتاژ ب مۆبایلێ', c_cc: 'ریلس و تیکتۆک', c_pa: 'دیزاین ب مۆبایلێ', c_wd: 'نڤیسین و ڕاپۆرت', c_xl: 'خشتە و داتا',
     toolsNote: 'ژ کۆمپیوتەرێ هەتا مۆبایلێ — ئەز دشێم ل هەر جهەکی کاری ب کوالێتیەکا بلند بکەم.',
     bestLbl: 'کارێن هەلبژارتی', bestTitle: '٥ نموونە ژ<br>باشترین کارێن من', bestHint: 'کلیک بکە دا ڤەببیت',
     drag: 'بکێشە بۆ چەپێ و ڕاستێ', live: 'لایڤ', soon: 'ڤیدیۆ دێ ئێت', askT: 'بچییە ناڤ ئینستاگرامێ؟', askB: 'ئەرێ تە دڤێت ڤی ڤیدیۆیی ل ناڤ ئینستاگراما <b>{b}</b> ببینی؟', askP: 'ئەرێ تە دڤێت ڤی ڤیدیۆیی ل ناڤ ئینستاگرامێ ببینی؟', yes: 'بەلێ، ڤەکە', no: 'نە، ل ڤێرێ', holdHint: 'دەستێ خۆ ل سەر ڤیدیۆیێ بهێلە دا کار بکەت',
@@ -57,7 +57,7 @@ const T = {
     s1: 'Poster design', s2: 'Logo & branding', s3: 'Reels editing', s4: 'Motion graphics', s5: 'Social media management', s6: 'Videography', s7: 'Social media copywriting', s8: 'Digital marketing', musicLbl: 'Music',
     ongoing: 'Ongoing work', freelance: 'Freelance',
     toolsLbl: 'My tools', toolsTitle: 'The software<br>I work with',
-    c_ps: 'Design', c_ai: 'Logos & vector', c_pr: 'Editing', c_ae: 'Motion graphics', c_dr: 'Color & editing', c_vn: 'Mobile editing', c_cc: 'Reels & TikTok', c_pa: 'Mobile design',
+    c_ps: 'Design', c_ai: 'Logos & vector', c_pr: 'Editing', c_ae: 'Motion graphics', c_dr: 'Color & editing', c_vn: 'Mobile editing', c_cc: 'Reels & TikTok', c_pa: 'Mobile design', c_wd: 'Documents & reports', c_xl: 'Sheets & data',
     toolsNote: 'From desktop to phone — I can deliver high-quality work anywhere.',
     bestLbl: 'Selected work', bestTitle: '5 samples of<br>my best work', bestHint: 'Tap to open',
     drag: 'Drag left and right', live: 'LIVE', soon: 'Video coming soon', askT: 'Open on Instagram?', askB: 'Do you want to watch this video on <b>{b}</b>’s Instagram?', askP: 'Do you want to watch this video on Instagram?', yes: 'Yes, open it', no: 'No, stay here', holdHint: 'Press and hold the video to play it',
@@ -80,7 +80,7 @@ const T = {
     s1: 'تصميم البوسترات', s2: 'الشعارات والهوية', s3: 'مونتاج الريلز', s4: 'موشن جرافيك', s5: 'إدارة السوشيال ميديا', s6: 'تصوير الفيديو', s7: 'كتابة محتوى السوشيال', s8: 'التسويق الرقمي', musicLbl: 'موسيقى',
     ongoing: 'أعمال مستمرة', freelance: 'عمل حر',
     toolsLbl: 'أدواتي', toolsTitle: 'البرامج التي<br>أعمل عليها',
-    c_ps: 'تصميم', c_ai: 'شعارات وفيكتور', c_pr: 'مونتاج', c_ae: 'موشن جرافيك', c_dr: 'تلوين ومونتاج', c_vn: 'مونتاج بالموبايل', c_cc: 'ريلز وتيك توك', c_pa: 'تصميم بالموبايل',
+    c_ps: 'تصميم', c_ai: 'شعارات وفيكتور', c_pr: 'مونتاج', c_ae: 'موشن جرافيك', c_dr: 'تلوين ومونتاج', c_vn: 'مونتاج بالموبايل', c_cc: 'ريلز وتيك توك', c_pa: 'تصميم بالموبايل', c_wd: 'مستندات وتقارير', c_xl: 'جداول وبيانات',
     toolsNote: 'من الكمبيوتر إلى الموبايل — أقدّم عملاً بجودة عالية في أي مكان.',
     bestLbl: 'أعمال مختارة', bestTitle: '٥ نماذج من<br>أفضل أعمالي', bestHint: 'اضغط للفتح',
     drag: 'اسحب يميناً ويساراً', live: 'مباشر', soon: 'الفيديو قريباً', askT: 'فتح في إنستغرام؟', askB: 'هل تريد مشاهدة هذا الفيديو على إنستغرام <b>{b}</b>؟', askP: 'هل تريد مشاهدة هذا الفيديو على إنستغرام؟', yes: 'نعم، افتحه', no: 'لا، هنا', holdHint: 'اضغط مطولاً على الفيديو لتشغيله',
