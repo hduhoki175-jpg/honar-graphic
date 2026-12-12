@@ -12,7 +12,7 @@ const BEST_WORK = [
   { video: 'videos/web/bekas.mp4?v=1797068763', link: 'https://www.instagram.com/reel/DgVUWXItkp8/', brand: 'Mr. Bekas', title: { ku: 'م. بێکەس', en: 'Mr. Bekas', ar: 'م. بيكس' } },
   { video: 'videos/web/amed.mp4?v=1797068763', link: 'https://www.instagram.com/reel/Dgfnd0BzE_v/', brand: 'Mr. Amed', title: { ku: 'م. ئامەد', en: 'Mr. Amed', ar: 'م. آمد' } },
   // link comes tomorrow — until then a tap does nothing, press & hold still plays
-  { video: 'videos/web/rebar.mp4?v=1797068763', link: '', brand: 'Mr. Rebar', title: { ku: 'م. ڕێبەر', en: 'Mr. Rebar', ar: 'م. ريبر' } },
+  { video: 'videos/web/rebar.mp4?v=1797068763', link: 'https://www.instagram.com/reel/Dgxo_rrvpNd/', brand: 'Mr. Rebar', title: { ku: 'م. ڕێبەر', en: 'Mr. Rebar', ar: 'م. ريبر' } },
 ];
 const IG_REELS = 'https://www.instagram.com/honar.designer/reels/';
 const BRAND_REELS = [
