@@ -92,7 +92,7 @@ tr.on td:first-child::before{content:'';display:inline-block;width:7px;height:7p
   </div>
 
   <div class="grid two">
-    <div class="card"><h2>ژ کیڤە هاتینە <small>سەرچاوە</small></h2><div id="src"></div></div>
+    <div class="card"><h2>ژ کیڤە هاتینە <small>سەرچاوە</small></h2><div id="src"></div><div class="note">واتسئاپ لینکان ل دەرڤەی خۆ (Safari / Chrome) ڤەدکەت و ناڤێ خۆ نانێریت، لەوما وەک «ڕاستەوخۆ» دیار دبیت. ل ستۆریا واتسئاپێ ڤی لینکی دانە دا ب ناڤێ WhatsApp بهێتە هژمارتن:<br><b dir="ltr">honar-graphic.vercel.app/?s=wa</b></div></div>
     <div class="card"><h2>وەلات</h2><div id="cc"></div></div>
     <div class="card"><h2>دەڤەر <small>کوردستان / عێراق</small></h2><div id="area"></div></div>
     <div class="card"><h2>جۆرێ مۆبایلێ</h2><div id="phone"></div><div class="note" style="margin-top:8px">ئایفۆن ناڤێ مۆدێلێ خۆ نادەت، لەوما ژ قەبارێ شاشێ دهێتە زانین (نێزیکی). ئەندرۆید مۆدێلێ دروست دیار دکەت.</div></div>
@@ -206,7 +206,7 @@ function render() {
   $('#daysSub').textContent = `بلندترین: ${top}`;
 
   const T = S.length || 1;
-  bars($('#src'), count(S, (s) => s.src || 'Direct'), T, (k) => esc(k === 'Direct' ? 'ڕاستەوخۆ (لینک / بایۆ)' : k));
+  bars($('#src'), count(S, (s) => s.src || 'Direct'), T, (k) => esc(k === 'Direct' ? 'ڕاستەوخۆ (واتسئاپ / لینک)' : k));
   bars($('#cc'), count(S, (s) => s.cc || ''), T, (k) => `${flag(k)} ${esc(ccName(k))}`);
   bars($('#area'), count(S, (s) => s.cc ? area(s) : null), T, (k) => esc(k));
   bars($('#phone'), count(S, (s) => s.dev === 'Desktop' ? null : phone(s)), Math.max(1, S.filter((s) => s.dev !== 'Desktop').length), (k) => `<span class="lat">${esc(k)}</span>`, 8);

@@ -3,7 +3,7 @@ const TTL = 60 * 60 * 24 * 400; // keep visits ~13 months
 
 function source(ref, utm, ua) {
   const u = (utm || '').toLowerCase(), r = (ref || '').toLowerCase(), a = ua || '';
-  if (u) return u.includes('insta') || u === 'ig' ? 'Instagram' : u.includes('tik') ? 'TikTok' : u.includes('whats') ? 'WhatsApp' : u.includes('tele') ? 'Telegram' : u;
+  if (u) return u.includes('insta') || u === 'ig' ? 'Instagram' : u.includes('tik') || u === 'tt' ? 'TikTok' : u.includes('whats') || u === 'wa' ? 'WhatsApp' : u.includes('tele') || u === 'tg' ? 'Telegram' : u.includes('snap') || u === 'sc' ? 'Snapchat' : u.includes('face') || u === 'fb' ? 'Facebook' : u;
   if (/Instagram/.test(a) || r.includes('instagram.com')) return 'Instagram';
   if (/musical_ly|BytedanceWebview|TikTok/i.test(a) || r.includes('tiktok.com')) return 'TikTok';
   if (/FBAN|FBAV/.test(a) || r.includes('facebook.com') || r.includes('fb.')) return 'Facebook';

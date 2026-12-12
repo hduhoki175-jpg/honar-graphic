@@ -431,7 +431,7 @@ app.addEventListener('click', (e) => {
   const uad = navigator.userAgentData;
   const hints = uad && uad.getHighEntropyValues ? uad.getHighEntropyValues(['model']).catch(() => ({})) : Promise.resolve({});
   Promise.race([hints, new Promise((r) => setTimeout(() => r({}), 800))]).then((hv) => {
-    send({ e: 'start', isNew, ref: document.referrer, utm: q.get('utm_source') || q.get('ref') || '',
+    send({ e: 'start', isNew, ref: document.referrer, utm: q.get('s') || q.get('utm_source') || q.get('ref') || '',
       ua: navigator.userAgent, w: screen.width, h: screen.height, tl: navigator.language, host: location.hostname, model: (hv && hv.model) || '' });
   });
   setInterval(() => { if (!document.hidden) send(Object.assign({ e: 'ping' }, state())); }, 15000);
