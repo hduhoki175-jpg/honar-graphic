@@ -7,23 +7,23 @@
    brand: the company name shown in the question
    ========================================================= */
 const BEST_WORK = [
-  { video: 'videos/web/jwan.mp4?v=1797067497', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', title: { ku: 'م. جوان', en: 'Ms. Jwan', ar: 'م. جوان' } },
-  { video: 'videos/web/ehsan.mp4?v=1797067497', link: 'https://www.instagram.com/reel/DeClSBmM2Af/', brand: 'Mr. Ehsan', title: { ku: 'م. ئیحسان', en: 'Mr. Ehsan', ar: 'م. إحسان' } },
-  { video: 'videos/web/bekas.mp4?v=1797067497', link: 'https://www.instagram.com/reel/DgVUWXItkp8/', brand: 'Mr. Bekas', title: { ku: 'م. بێکەس', en: 'Mr. Bekas', ar: 'م. بيكس' } },
-  { video: 'videos/web/amed.mp4?v=1797067497', link: 'https://www.instagram.com/reel/Dgfnd0BzE_v/', brand: 'Mr. Amed', title: { ku: 'م. ئامەد', en: 'Mr. Amed', ar: 'م. آمد' } },
+  { video: 'videos/web/jwan.mp4?v=1797068763', link: 'https://www.instagram.com/reel/Dfz3rIwxpj_/', brand: 'Ms. Jwan', title: { ku: 'م. جوان', en: 'Ms. Jwan', ar: 'م. جوان' } },
+  { video: 'videos/web/ehsan.mp4?v=1797068763', link: 'https://www.instagram.com/reel/DeClSBmM2Af/', brand: 'Mr. Ehsan', title: { ku: 'م. ئیحسان', en: 'Mr. Ehsan', ar: 'م. إحسان' } },
+  { video: 'videos/web/bekas.mp4?v=1797068763', link: 'https://www.instagram.com/reel/DgVUWXItkp8/', brand: 'Mr. Bekas', title: { ku: 'م. بێکەس', en: 'Mr. Bekas', ar: 'م. بيكس' } },
+  { video: 'videos/web/amed.mp4?v=1797068763', link: 'https://www.instagram.com/reel/Dgfnd0BzE_v/', brand: 'Mr. Amed', title: { ku: 'م. ئامەد', en: 'Mr. Amed', ar: 'م. آمد' } },
   // link comes tomorrow — until then a tap does nothing, press & hold still plays
-  { video: 'videos/web/rebar.mp4?v=1797067497', link: '', brand: 'Mr. Rebar', title: { ku: 'م. ڕێبەر', en: 'Mr. Rebar', ar: 'م. ريبر' } },
+  { video: 'videos/web/rebar.mp4?v=1797068763', link: '', brand: 'Mr. Rebar', title: { ku: 'م. ڕێبەر', en: 'Mr. Rebar', ar: 'م. ريبر' } },
 ];
 const IG_REELS = 'https://www.instagram.com/honar.designer/reels/';
 const BRAND_REELS = [
   // same 5 best videos first, then 5 more brand videos
   ...BEST_WORK.map((w, i) => ({ video: w.video, link: w.link, brand: w.brand, type: 'edit' })),
   // 5 more brand videos
-  { video: 'videos/web/amed2.mp4?v=1797067497', link: 'https://www.instagram.com/reel/DgLCWAkNfRP/', brand: 'Mr. Amed', type: 'edit' },
-  { video: 'videos/web/ehsan2.mp4?v=1797067497', link: 'https://www.instagram.com/reel/DcWcboquZRZ/', brand: 'Mr. Ehsan', type: 'edit' },
-  { video: 'videos/web/amed3.mp4?v=1797067497', link: 'https://www.instagram.com/reel/Dgp6VZpM_tP/', brand: 'Mr. Amed', type: 'edit' },
-  { video: 'videos/web/jwan2.mp4?v=1797067497', link: 'https://www.instagram.com/reel/De7MqFssdzU/', brand: 'Ms. Jwan', type: 'edit' },
-  { video: 'videos/web/ehsan3.mp4?v=1797067497', link: 'https://www.instagram.com/reel/Df7kWLWvhLl/', brand: 'Mr. Ehsan', type: 'edit' },
+  { video: 'videos/web/amed2.mp4?v=1797068763', link: 'https://www.instagram.com/reel/DgLCWAkNfRP/', brand: 'Mr. Amed', type: 'edit' },
+  { video: 'videos/web/ehsan2.mp4?v=1797068763', link: 'https://www.instagram.com/reel/DcWcboquZRZ/', brand: 'Mr. Ehsan', type: 'edit' },
+  { video: 'videos/web/amed3.mp4?v=1797068763', link: 'https://www.instagram.com/reel/Dgp6VZpM_tP/', brand: 'Mr. Amed', type: 'edit' },
+  { video: 'videos/web/jwan2.mp4?v=1797068763', link: 'https://www.instagram.com/reel/De7MqFssdzU/', brand: 'Ms. Jwan', type: 'edit' },
+  { video: 'videos/web/ehsan3.mp4?v=1797068763', link: 'https://www.instagram.com/reel/Df7kWLWvhLl/', brand: 'Mr. Ehsan', type: 'edit' },
 ];
 
 /* ---------------- translations ---------------- */
@@ -150,9 +150,10 @@ function tick(now) {
 }
 
 /* tap left/right to navigate, hold to pause */
-let downX = 0, downY = 0, downT = 0, onInteractive = false;
+let downX = 0, downY = 0, downT = 0, onInteractive = false, askWasOpen = false;
 app.addEventListener('pointerdown', (e) => {
-  onInteractive = !!e.target.closest('a,button,.trk');
+  askWasOpen = !document.getElementById('ask').hidden;
+  onInteractive = askWasOpen || !!e.target.closest('a,button,.trk');
   downX = e.clientX; downY = e.clientY; downT = Date.now();
   held = true;
 });
@@ -232,8 +233,8 @@ function renderCards() {
 var vidIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { es.forEach((e) => { e.target._vis = e.isIntersecting; }); reelVids(); }, { rootMargin: '0px 60px' }) : null;
 if (vidIO) document.querySelectorAll('.trk video').forEach((v) => vidIO.observe(v));
 function reelVids() {
-  const on = slides[cur] && slides[cur].contains(document.getElementById('reelsA'));
-  document.querySelectorAll('#reelsA video, #reelsB video').forEach((v) => {
+  document.querySelectorAll('.trk video').forEach((v) => {
+    const on = slides[cur] && slides[cur].contains(v);
     if (on && (v._vis || !vidIO)) { v.muted = true; v.preload = 'auto'; if (v.paused && v !== holdVid) v.play().catch(() => {}); }
     else if (v !== holdVid) v.pause();
   });
@@ -356,7 +357,7 @@ document.getElementById('askYes').addEventListener('click', () => {
   window.open(link, '_blank', 'noopener');
 });
 document.getElementById('askNo').addEventListener('click', () => { closeAsk(); showToast(T[lang].holdHint); });
-ask.addEventListener('click', (e) => { if (e.target === ask) closeAsk(); });
+ask.addEventListener('click', (e) => { if (!e.target.closest('.askc')) { closeAsk(); showToast(T[lang].holdHint); } });
 const zoom = document.getElementById('zoom'), zv = zoom.querySelector('video');
 let soundOk = false, musicWas = false;
 // iPhone/Android only allow a video with sound after a tap: every tap "unlocks" the big player until it has played with sound
@@ -374,8 +375,8 @@ function stopHold() {
   clearTimeout(holdT);
   if (!holdVid) return;
   zv.pause();
-  if (holdVid.closest('.reel')) { if (zv.currentTime > 0.3 && !zv.seeking) holdVid.currentTime = zv.currentTime; holdVid.muted = true; holdVid.play().catch(() => {}); } // sound off, video keeps playing
-  else holdVid.currentTime = 0.1;
+  if (zv.currentTime > 0.3 && !zv.seeking) holdVid.currentTime = zv.currentTime; // sound off, video keeps playing
+  holdVid.muted = true; holdVid.play().catch(() => {});
   zv.currentTime = 0;
   holdVid.closest('.wcard').classList.remove('playing'); zoom.classList.remove('on');
   if (musicWas && ac) ac.resume();
@@ -390,7 +391,7 @@ app.addEventListener('pointerdown', (e) => {
     musicWas = playing; if (playing && ac) ac.suspend();
     const src = v.getAttribute('src').split('#')[0];
     if (zv.getAttribute('src') !== src) zv.src = src;
-    const isReel = card.classList.contains('reel'), t0 = isReel ? v.currentTime : 0;
+    const t0 = v.currentTime;
     const seek = () => { if (holdVid === v && Math.abs(zv.currentTime - t0) > 0.4) zv.currentTime = t0; };
     if (zv.readyState >= 1) zv.currentTime = t0; else { zv.addEventListener('loadedmetadata', seek, { once: true }); zv.addEventListener('canplay', seek, { once: true }); }
     zv.muted = false;
