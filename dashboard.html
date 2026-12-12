@@ -59,6 +59,19 @@ tr.on td:first-child::before{content:'';display:inline-block;width:7px;height:7p
 #login button{width:100%;padding:13px;border-radius:12px;border:0;background:var(--a);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 #err{color:var(--a2);font-size:13px;min-height:20px;margin-top:10px}
 .note{color:var(--mut);font-size:12px;margin-top:14px;line-height:1.8}
+.lk-form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.lk-form input{flex:1;min-width:200px;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.lk-form button{all:unset;cursor:pointer;padding:11px 16px;border-radius:11px;background:var(--a);color:#fff;font-weight:600;font-size:14px}
+.lk{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(150px,1.4fr) repeat(3,minmax(58px,.5fr)) auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.lk.h{color:var(--mut);font-size:12px;border-top:0;padding-top:0}
+.lk .u{direction:ltr;text-align:left;color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk .v{font-size:17px;font-weight:700}
+.lk .bar{grid-column:1/-1;height:6px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden;margin-top:-4px}
+.lk .bar i{display:block;height:100%;background:var(--a);border-radius:4px}
+.lk .act{display:flex;gap:6px}
+.lk .act button{all:unset;cursor:pointer;padding:6px 10px;border-radius:9px;border:1px solid var(--line);font-size:12px}
+.lk .act button.cp{background:var(--a);border-color:var(--a);color:#fff}
+@media(max-width:640px){.lk{grid-template-columns:1fr 1fr 1fr}.lk .u{grid-column:1/-1;order:-1}.lk>b{grid-column:1/-1;order:-2}.lk.h{display:none}.lk .act{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -85,6 +98,12 @@ tr.on td:first-child::before{content:'';display:inline-block;width:7px;height:7p
 
   <div class="grid kpis" id="kpis"></div>
 
+  <div class="card" style="margin-bottom:12px" id="linksCard">
+    <h2>لینکێن من <small>بۆ هەر جهەکی لینکەکێ جودا دروست بکە، دا بزانی خەلک پتر ژ کیڤە دهێن</small></h2>
+    <form class="lk-form" id="lkf"><input id="lkName" maxlength="60" placeholder="ناڤێ لینکی، بۆ نموونە: ستۆریا واتسئاپێ" autocomplete="off"><button>+ لینکێ نوی دروست بکە</button></form>
+    <div id="links"></div>
+  </div>
+
   <div class="card" style="margin-bottom:12px">
     <h2>سەردان ب ڕۆژان <small id="daysSub"></small></h2>
     <div class="cols" id="daily"></div>
@@ -92,7 +111,7 @@ tr.on td:first-child::before{content:'';display:inline-block;width:7px;height:7p
   </div>
 
   <div class="grid two">
-    <div class="card"><h2>ژ کیڤە هاتینە <small>سەرچاوە</small></h2><div id="src"></div><div class="note">واتسئاپ لینکان ل دەرڤەی خۆ (Safari / Chrome) ڤەدکەت و ناڤێ خۆ نانێریت، لەوما وەک «ڕاستەوخۆ» دیار دبیت. ل ستۆریا واتسئاپێ ڤی لینکی دانە دا ب ناڤێ WhatsApp بهێتە هژمارتن:<br><b dir="ltr">honar-graphic.vercel.app/?s=wa</b></div></div>
+    <div class="card"><h2>ژ کیڤە هاتینە <small>سەرچاوە</small></h2><div id="src"></div><div class="note">واتسئاپ ناڤێ خۆ نانێریت، لەوما ئەو سەردانێن ب لینکێ ئاسایی دهێن وەک «ڕاستەوخۆ» دیار دبن. بۆ هەر جهەکی ژ «لینکێن من» لینکەکێ تایبەت دروست بکە.</div></div>
     <div class="card"><h2>وەلات</h2><div id="cc"></div></div>
     <div class="card"><h2>دەڤەر <small>کوردستان / عێراق</small></h2><div id="area"></div></div>
     <div class="card"><h2>جۆرێ مۆبایلێ</h2><div id="phone"></div><div class="note" style="margin-top:8px">ئایفۆن ناڤێ مۆدێلێ خۆ نادەت، لەوما ژ قەبارێ شاشێ دهێتە زانین (نێزیکی). ئەندرۆید مۆدێلێ دروست دیار دکەت.</div></div>
@@ -144,6 +163,53 @@ const fmtTime = (t) => new Date(+t).toLocaleString('en-GB', { day: '2-digit', mo
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let key = localStorage.getItem('hg-dash') || '', data = [], now = Date.now(), range = 7;
 
+let links = [], LMAP = {};
+const SITE = 'https://honar-graphic.vercel.app/?s=';
+const srcName = (s) => { const c = (s.utm || '').toLowerCase(); return LMAP[c] ? '🔗 ' + LMAP[c] : s.src || 'Direct'; };
+async function loadLinks() {
+  const r = await fetch('/api/links', { headers: { 'x-dash-key': key }, cache: 'no-store' }).catch(() => null);
+  if (!r || !r.ok) return;
+  links = (await r.json()).links || [];
+  LMAP = Object.fromEntries(links.map((l) => [l.code, l.name]));
+}
+$('#lkf').onsubmit = async (e) => {
+  e.preventDefault();
+  const name = $('#lkName').value.trim(); if (!name) { $('#lkName').focus(); return; }
+  const b = $('#lkf button'); b.textContent = '...';
+  const r = await fetch('/api/links', { method: 'POST', headers: { 'x-dash-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) }).catch(() => null);
+  b.textContent = '+ لینکێ نوی دروست بکە';
+  if (!r || !r.ok) { alert('خەلەتیەک چێبوو، دووبارە بکە'); return; }
+  const j = await r.json(); $('#lkName').value = '';
+  await loadLinks(); render(); copy(SITE + j.code, document.querySelector(`[data-cp="${j.code}"]`));
+};
+function copy(text, btn) {
+  const done = () => { if (btn) { const o = btn.textContent; btn.textContent = 'کۆپی بوو ✓'; setTimeout(() => (btn.textContent = o), 1600); } };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => prompt('لینک:', text));
+  else prompt('لینک:', text);
+}
+$('#links').onclick = async (e) => {
+  const c = e.target.closest('[data-cp]'); if (c) return copy(SITE + c.dataset.cp, c);
+  const d = e.target.closest('[data-del]'); if (!d) return;
+  if (!confirm(`لینکا «${LMAP[d.dataset.del]}» ژێ ببەی؟ سەردانێن وێ دمینن بەلێ ناڤێ وێ نامینیت.`)) return;
+  await fetch('/api/links?code=' + d.dataset.del, { method: 'DELETE', headers: { 'x-dash-key': key } });
+  await loadLinks(); render();
+};
+function renderLinks(S) {
+  if (!links.length) { $('#links').innerHTML = '<div class="empty">هێشتا چ لینک نینن. ناڤەکی بنڤیسە و «دروست بکە» بکە.</div>'; return; }
+  const rows = links.map((l) => {
+    const L = S.filter((s) => (s.utm || '').toLowerCase() === l.code);
+    return { l, n: L.length, u: new Set(L.map((s) => s.vid)).size, w: L.reduce((a, s) => a + (+s.c_whatsapp || 0), 0) };
+  }).sort((a, b) => b.n - a.n || b.l.t - a.l.t);
+  const top = Math.max(1, ...rows.map((r) => r.n));
+  $('#links').innerHTML = '<div class="lk h"><span>ناڤ</span><span>لینک</span><span>سەردان</span><span>کەس</span><span>واتسئاپ</span><span></span></div>' +
+    rows.map(({ l, n, u, w }) => `<div class="lk"><b>${esc(l.name)}</b><span class="u lat">${esc(SITE.replace('https://', '') + l.code)}</span>
+      <span><span class="v lat">${n}</span> <span style="color:var(--mut);font-size:11px">سەردان</span></span>
+      <span><span class="v lat">${u}</span> <span style="color:var(--mut);font-size:11px">کەس</span></span>
+      <span data-tip="چەند جاران ل سەر دوگما واتسئاپێ کلیک کرین"><span class="v lat">${w}</span> <span style="color:var(--mut);font-size:11px">واتسئاپ</span></span>
+      <span class="act"><button class="cp" data-cp="${esc(l.code)}">کۆپی</button><button data-del="${esc(l.code)}">ژێبرن</button></span>
+      <div class="bar"><i style="width:${(n / top) * 100}%"></i></div></div>`).join('');
+}
+
 let lastFetch = 0;
 async function load(incremental) {
   const since = incremental && lastFetch ? lastFetch - 5000 : 0;
@@ -158,6 +224,7 @@ async function load(incremental) {
   } else data = j.sessions || [];
   data = data.filter((x) => x.t0);
   now = j.now || Date.now(); lastFetch = now;
+  if (!since) await loadLinks();
   $('#login').hidden = true; $('#dash').hidden = false; render(); return true;
 }
 function showLogin(msg) { $('#dash').hidden = true; $('#login').hidden = false; $('#err').textContent = msg || ''; }
@@ -206,7 +273,8 @@ function render() {
   $('#daysSub').textContent = `بلندترین: ${top}`;
 
   const T = S.length || 1;
-  bars($('#src'), count(S, (s) => s.src || 'Direct'), T, (k) => esc(k === 'Direct' ? 'ڕاستەوخۆ (واتسئاپ / لینک)' : k));
+  renderLinks(S);
+  bars($('#src'), count(S, srcName), T, (k) => esc(k === 'Direct' ? 'ڕاستەوخۆ (واتسئاپ / لینک)' : k));
   bars($('#cc'), count(S, (s) => s.cc || ''), T, (k) => `${flag(k)} ${esc(ccName(k))}`);
   bars($('#area'), count(S, (s) => s.cc ? area(s) : null), T, (k) => esc(k));
   bars($('#phone'), count(S, (s) => s.dev === 'Desktop' ? null : phone(s)), Math.max(1, S.filter((s) => s.dev !== 'Desktop').length), (k) => `<span class="lat">${esc(k)}</span>`, 8);
@@ -224,7 +292,7 @@ function render() {
   $('#rows').innerHTML = S.slice(0, 300).map((s) => {
     const clicks = Object.keys(s).filter((k) => k.startsWith('c_')).map((k) => `<span class="pill">${esc(CLICK[k.slice(2)] || k.slice(2))} ×${esc(s[k])}</span>`).join('') || '—';
     const n = (s.sl || '').split(',').filter(Boolean).length;
-    return `<tr class="${now - +s.last < 40000 ? 'on' : ''}"><td class="lat">${fmtTime(s.t0)}</td><td>${esc(s.src === 'Direct' ? 'ڕاستەوخۆ' : s.src)}</td>
+    return `<tr class="${now - +s.last < 40000 ? 'on' : ''}"><td class="lat">${fmtTime(s.t0)}</td><td>${esc(srcName(s) === 'Direct' ? 'ڕاستەوخۆ' : srcName(s))}</td>
       <td>${flag(s.cc)} ${esc(area(s))}${s.city ? ` <span style="color:var(--mut);font-size:11px">~${esc(s.city)}</span>` : ''}</td><td class="lat">${esc(phone(s))}</td>
       <td class="lat">${fmtDur(s.dur)}</td><td class="lat">${n} / 7</td><td>${clicks}</td><td>${s.new === '1' ? 'نوی' : '<span style="color:var(--mut)">دووبارە</span>'}</td></tr>`;
   }).join('') || '<tr><td colspan="8" class="empty">هێشتا چ سەردان نینن</td></tr>';
